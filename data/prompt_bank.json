@@ -2,6 +2,8 @@
   "write_an_email": [
     {
       "id": "email_001",
+      "domain": "academic",
+      "register": "formal",
       "title": "Request for Paper Deadline Extension",
       "scenario": "You are taking an Environmental Science course. The lab equipment required for soil sample analysis malfunctioned over the weekend, delaying your final dataset. You need to write an email to Professor Harrison explaining the situation, requesting a two-day extension, and outlining how you will complete the paper.",
       "recipient": "Professor Harrison (pharrison@university.edu)",
@@ -15,6 +17,8 @@
     },
     {
       "id": "email_002",
+      "domain": "campus_admin",
+      "register": "formal",
       "title": "Housing Office Inquiry Regarding Room Transfer",
       "scenario": "You currently live in West Hall dormitory with a roommate whose study schedule clashes significantly with your early morning classes. You need to write an email to the Residential Life Coordinator inquiring about mid-semester room transfer options, describing your situation courteously, and asking about next steps.",
       "recipient": "Ms. Linda Ramirez, Residential Life Coordinator (housing@university.edu)",
@@ -28,6 +32,8 @@
     },
     {
       "id": "email_003",
+      "domain": "campus_life",
+      "register": "formal",
       "title": "Volunteer Application for Sustainability Fair",
       "scenario": "The campus Office of Sustainability is hosting an annual Earth Week Fair. You want to offer your help as a student volunteer coordinator, highlighting your prior event management experience and flexible afternoon availability.",
       "recipient": "Dr. Sarah Jenkins, Director of Sustainability (sustainability@university.edu)",
@@ -38,11 +44,717 @@
         "Specify your weekday afternoon availability and offer to attend volunteer orientation."
       ],
       "sample_answer": "Dear Dr. Jenkins,\n\nI am writing to express my eager interest in volunteering for the upcoming Earth Week Fair organized by the Office of Sustainability.\n\nLast year, I served as a team lead for our student union's recycling campaign, where I coordinated logistics, managed booth assignments, and answered attendee questions. I would love to bring this event management experience to support booth setup and participant registration at the fair.\n\nI am fully available on weekday afternoons after 1:00 PM and throughout the entire weekend of the event. Please let me know the dates for the volunteer orientation or if you need any additional background information. Thank you for championing sustainability on our campus.\n\nWarm regards,\nTaylor Kim"
+    },
+    {
+      "id": "email_004",
+      "domain": "academic",
+      "register": "formal",
+      "title": "Graduate Program Recommendation Letter Request",
+      "scenario": "You are applying to an online Master of Science in Computer Science program and need an academic reference. You earned top marks in Professor Evelyn Brooks's Distributed Systems course last semester. Write an email requesting a letter of recommendation, reminding her of your class project, and sharing your application deadline.",
+      "recipient": "Professor Evelyn Brooks, Department of Computer Science (ebrooks@northgate.edu)",
+      "subject": "Request for Graduate School Letter of Recommendation",
+      "bullet_points": [
+        "Remind Professor Brooks of your performance and capstone project in Distributed Systems.",
+        "State the graduate program you are applying to and why her perspective is valuable.",
+        "Specify the submission deadline and offer to send your resume and statement of purpose."
+      ],
+      "sample_answer": "Dear Professor Brooks,\n\nI am writing to ask whether you would feel comfortable writing a strong letter of recommendation for my application to the Master of Science in Computer Science program at Georgia Tech.\n\nI took your Distributed Systems course last fall and earned an A, particularly enjoying our team project on fault-tolerant consensus protocols. Your feedback on my system design report heavily shaped my decision to pursue graduate study in distributed computing.\n\nThe online recommendation portal closes on November 15. If you are willing to support my application, I would be glad to send over my updated resume, unofficial transcript, and statement of purpose for your reference. Thank you very much for your mentorship and consideration.\n\nSincerely,\nMarcus Vance"
+    },
+    {
+      "id": "email_005",
+      "domain": "academic",
+      "register": "formal",
+      "title": "Course Enrollment Override Request",
+      "scenario": "Registration for next semester has opened, and the upper-division Data Visualization seminar you need for your concentration is already full. You have completed all prerequisites and want to ask the instructor, Dr. Sanjay Patel, for a seat override. Explain why you need the course now and ask about waitlist procedures.",
+      "recipient": "Dr. Sanjay Patel, Associate Professor of Data Science (spatel@northgate.edu)",
+      "subject": "Enrollment Override Request: DS 410 Data Visualization",
+      "bullet_points": [
+        "State your academic standing and confirm that you have completed all prerequisites.",
+        "Explain why taking the seminar next semester is essential for your graduation timeline.",
+        "Ask whether an enrollment override is possible or if you should monitor the waitlist."
+      ],
+      "sample_answer": "Dear Dr. Patel,\n\nI am a senior majoring in Applied Statistics, and I am writing to request an enrollment override for your spring DS 410 Data Visualization seminar, which is currently at capacity.\n\nI have already completed all required prerequisites, including Statistical Computing and Database Systems, with strong grades. Because I plan to graduate in May and DS 410 is the final elective required for my concentration, postponing the course would delay my degree completion.\n\nCould you please let me know if there is any flexibility to add one additional seat, or if you recommend remaining on the official waitlist during the add/drop period? I appreciate your time and guidance.\n\nBest regards,\nHannah Morales"
+    },
+    {
+      "id": "email_006",
+      "domain": "academic",
+      "register": "formal",
+      "title": "Office Hours Review of Midterm Essay Rubric",
+      "scenario": "You received your Macroeconomics midterm essay back with a lower grade than expected on the policy analysis section. You want to schedule a brief office-hours meeting with Professor Clara Novak to better understand her feedback and improve before the final paper. Write a polite email outlining your questions.",
+      "recipient": "Professor Clara Novak, Department of Economics (cnovak@northgate.edu)",
+      "subject": "Question Regarding Macroeconomics Midterm Essay Feedback",
+      "bullet_points": [
+        "Express appreciation for the written comments and specify which rubric section confused you.",
+        "Share a brief example of what you hoped to argue in your policy analysis.",
+        "Request a 15-minute slot during office hours this week to discuss improvement strategies."
+      ],
+      "sample_answer": "Dear Professor Novak,\n\nThank you for returning our Macroeconomics midterm essays with such detailed margin notes. After reviewing the rubric, I would appreciate some clarification on my score in the policy evaluation section.\n\nIn my third paragraph, I intended to contrast monetary tightening with targeted fiscal subsidies, though your comment noted that my causal links were underdeveloped. I want to make sure I understand how to substantiate empirical claims more rigorously before tackling the final research paper.\n\nWould you have 15 minutes available during your Thursday office hours between 2:00 PM and 4:00 PM to walk through this section with me? Thank you for your support and instruction.\n\nSincerely,\nDaniel Okafor"
+    },
+    {
+      "id": "email_007",
+      "domain": "academic",
+      "register": "semi-formal",
+      "title": "Reporting Dataset Formatting Error to Teaching Assistant",
+      "scenario": "While working on Assignment 3 for your Machine Learning class, you noticed that the training CSV file on the course portal has misaligned column headers that break the starter parser. Write a helpful email to your Teaching Assistant, Kevin Zhao, describing the issue and asking how students should proceed.",
+      "recipient": "Kevin Zhao, Graduate Teaching Assistant (kzhao@northgate.edu)",
+      "subject": "CS 340 Assignment 3: Training CSV Header Misalignment",
+      "bullet_points": [
+        "Describe the exact formatting discrepancy you found in the training dataset file.",
+        "Explain how the issue affects the provided starter code when loading the data.",
+        "Ask whether an updated file will be posted or if students should fix headers locally."
+      ],
+      "sample_answer": "Hi Kevin,\n\nI hope your week is going well. While starting Assignment 3 for CS 340, I ran into a formatting issue in the `housing_train.csv` file posted on Canvas.\n\nRows 120 through 450 appear to contain an extra comma inside the neighborhood field, which shifts the remaining numerical columns by one index. As a result, the starter parsing script throws a type mismatch error when reading the target price column.\n\nCould you let the class know whether the teaching staff plans to upload a cleaned CSV, or if we should strip that extra delimiter in our own preprocessing function? Thanks for checking into this!\n\nBest,\nPriya Nair"
+    },
+    {
+      "id": "email_008",
+      "domain": "academic",
+      "register": "formal",
+      "title": "Undergraduate Research Assistant Application",
+      "scenario": "You recently read a journal article published by Dr. Benjamin Meyer's Cognitive Psychology lab on bilingual memory recall. You want to apply for an unpaid or credit-bearing undergraduate research assistant position next term. Write an email expressing your interest, relevant coursework, and weekly availability.",
+      "recipient": "Dr. Benjamin Meyer, Director of Cognitive Memory Lab (bmeyer@northgate.edu)",
+      "subject": "Undergraduate Research Assistant Inquiry - Fall Term",
+      "bullet_points": [
+        "Reference a specific research area or paper from Dr. Meyer's lab that interests you.",
+        "Summarize your relevant coursework or technical skills such as statistical analysis.",
+        "State your weekly hour availability and offer to share a transcript or meet briefly."
+      ],
+      "sample_answer": "Dear Dr. Meyer,\n\nI am a junior majoring in Psychology, and I am writing to express my strong interest in joining your Cognitive Memory Lab as an undergraduate research assistant this fall.\n\nI recently read your team's paper on bilingual lexical retrieval under time pressure, and the experimental design aligns closely with my interest in human language processing. Through my Research Methods and R Programming courses, I have gained hands-on experience cleaning behavioral datasets and running ANOVA models.\n\nI am available to dedicate 8 to 10 hours per week in the lab and would be happy to work for course credit. Please let me know if you are accepting new students and whether I may send my transcript.\n\nRespectfully,\nSofia Alvarez"
+    },
+    {
+      "id": "email_009",
+      "domain": "academic",
+      "register": "formal",
+      "title": "Academic Advisor Meeting for Minor Change",
+      "scenario": "After taking an introductory Ethics in Technology seminar, you have decided to switch your academic minor from Business Administration to Philosophy. Registration opens in two weeks, and you need your advisor, Ms. Rachel Greenwald, to update your degree audit. Write an email explaining your plan.",
+      "recipient": "Ms. Rachel Greenwald, Undergraduate Academic Advisor (rgreenwald@northgate.edu)",
+      "subject": "Request to Change Academic Minor and Update Degree Audit",
+      "bullet_points": [
+        "Specify the minor you wish to drop and the new minor you want to declare.",
+        "Explain how the new minor complements your primary major and career plans.",
+        "Ask about required change-of-program forms and request an advising appointment."
+      ],
+      "sample_answer": "Dear Ms. Greenwald,\n\nI am writing to request assistance with officially changing my academic minor from Business Administration to Philosophy ahead of next month's course registration.\n\nAs a Computer Science major, taking an Ethics in Technology seminar this semester showed me how valuable formal reasoning and ethical frameworks are for AI governance and software engineering. Switching to Philosophy will strengthen my analytical writing while keeping me on track to graduate within four years.\n\nCould you let me know which electronic forms I need to submit so my degree audit reflects this update? I would also appreciate a brief advising appointment next Tuesday or Wednesday afternoon to review my spring course plan.\n\nThank you,\nLiam O'Connor"
+    },
+    {
+      "id": "email_010",
+      "domain": "academic",
+      "register": "semi-formal",
+      "title": "Capstone Presentation Rehearsal Coordination",
+      "scenario": "Your four-person engineering capstone group must deliver a 12-minute final presentation on Friday morning. One section of the shared slide deck is still incomplete, and your teammate Maya Lin hasn't confirmed a rehearsal slot. Write a supportive, clear email to organize the final run-through.",
+      "recipient": "Maya Lin, Capstone Project Teammate (mlin22@northgate.edu)",
+      "subject": "Finalizing Capstone Slides and Thursday Rehearsal Time",
+      "bullet_points": [
+        "Summarize which sections of the shared presentation deck are complete and what remains.",
+        "Propose two concrete time slots on Thursday for a full 12-minute timed rehearsal.",
+        "Remind Maya to upload any updated prototype charts before the practice session."
+      ],
+      "sample_answer": "Hi Maya,\n\nThanks for tightening up the system architecture diagrams yesterday—the flow looks super clean now. I finished drafting our introduction and testing metrics, so the only remaining section in the shared deck is your cost-benefit comparison slide.\n\nTo make sure we stay comfortably under Friday's 12-minute limit, let's do one full timed run-through tomorrow. Would 3:30 PM or 5:00 PM on Thursday work with your class schedule? We can book a study room on the third floor of the library.\n\nPlease try to drop your final prototype charts into the deck by noon tomorrow so everyone can review the transitions beforehand. Let me know which slot works best!\n\nBest,\nEthan Wallace"
+    },
+    {
+      "id": "email_011",
+      "domain": "academic",
+      "register": "formal",
+      "title": "Alternate Exam Request for Research Symposium",
+      "scenario": "You have been selected to present a poster at a regional undergraduate engineering symposium on Friday, October 18, which directly conflicts with your Thermodynamics midterm exam. Write a formal email to Professor Howard Price requesting permission to take the exam one day early and offering official documentation.",
+      "recipient": "Professor Howard Price, Department of Mechanical Engineering (hprice@northgate.edu)",
+      "subject": "Request for Alternate Midterm Exam Date (Oct. 18 Symposium)",
+      "bullet_points": [
+        "Explain the exact scheduling conflict caused by your regional symposium presentation.",
+        "Propose taking the midterm exam one day earlier during your free afternoon block.",
+        "Offer to provide your official conference acceptance letter and advisor verification."
+      ],
+      "sample_answer": "Dear Professor Price,\n\nI am writing to respectfully request an alternate testing arrangement for our Thermodynamics midterm exam scheduled for Friday, October 18, from 10:00 AM to 11:30 AM.\n\nEarlier this month, my research poster on thermal battery cooling was accepted for presentation at the Regional Undergraduate Engineering Symposium in Chicago, where my judging session takes place that same Friday morning. Because participation requires traveling Thursday evening, I will be off campus during the regular exam window.\n\nWould it be possible for me to complete the exam on Thursday afternoon between 1:00 PM and 4:00 PM under departmental proctoring? I am happy to forward my official acceptance letter and faculty sponsor confirmation immediately.\n\nSincerely,\nNadia Hassan"
+    },
+    {
+      "id": "email_012",
+      "domain": "academic",
+      "register": "formal",
+      "title": "Follow-Up With Guest Lecturer for References",
+      "scenario": "Yesterday, Dr. Julianne Cho, an industry policy researcher, delivered a captivating guest lecture in your Urban Planning seminar on transit-oriented housing. You want to thank her, ask for a copy of her presentation slides, and request two follow-up readings for your term paper. Write a concise professional email.",
+      "recipient": "Dr. Julianne Cho, Senior Urban Policy Fellow (jcho@metroinstitute.org)",
+      "subject": "Thank You and Follow-Up Question: Urban Planning Guest Lecture",
+      "bullet_points": [
+        "Thank Dr. Cho for her lecture and mention one specific concept that stood out.",
+        "Ask whether she is able to share her presentation slides or cited dataset.",
+        "Request one or two recommended articles on transit-oriented zoning for your paper."
+      ],
+      "sample_answer": "Dear Dr. Cho,\n\nThank you very much for speaking to our Urban Planning seminar yesterday afternoon. Your case study on Vienna's transit-oriented mixed-income zoning was especially illuminating and directly connected to the municipal housing models we have been studying this term.\n\nI am currently writing my semester research paper on commuter rail expansion and affordable housing preservation. Would you be willing to share the slide deck from your talk or the public ridership dataset you referenced?\n\nAdditionally, if you could recommend one or two foundational articles on zoning reform near transit hubs, I would greatly appreciate it. Thank you again for sharing your expertise with our class.\n\nBest regards,\nCaleb Foster"
+    },
+    {
+      "id": "email_013",
+      "domain": "campus_admin",
+      "register": "formal",
+      "title": "Disputing Erroneous Late Tuition Fee",
+      "scenario": "When checking your online student billing portal today, you noticed a $150 late payment penalty even though your bank confirmed your tuition wire transfer cleared two days before the deadline. Write a formal email to the Bursar's Office explaining the discrepancy, providing transaction details, and requesting fee removal.",
+      "recipient": "Mr. Gregory Walsh, Student Accounts Manager, Bursar's Office (bursar@northgate.edu)",
+      "subject": "Billing Inquiry: Erroneous Late Fee on Account #884210",
+      "bullet_points": [
+        "State the amount of the late fee and clarify when your tuition payment actually cleared.",
+        "Include your student ID number and bank confirmation reference for verification.",
+        "Request a review of the account and removal of the penalty before registration holds apply."
+      ],
+      "sample_answer": "Dear Mr. Walsh,\n\nI am writing to request a review of a $150 late payment fee that appeared on my student account (ID #884210) this morning.\n\nAccording to my bank statement, my electronic tuition transfer for the spring semester cleared on January 13, two full days prior to the January 15 billing deadline. The confirmation reference number for this transaction is TXN-904312, and I have saved the official receipt should your office require a PDF copy.\n\nCould someone in Student Accounts please verify the posting date and waive the erroneous penalty? I want to ensure no financial hold prevents me from finalizing my lab registration next week. Thank you for your assistance.\n\nSincerely,\nOwen Takahashi"
+    },
+    {
+      "id": "email_014",
+      "domain": "campus_admin",
+      "register": "formal",
+      "title": "Enrollment Verification Letter for Off-Campus Lease",
+      "scenario": "You are signing a lease for an off-campus apartment near university transit, and the property management company requires an official enrollment verification letter showing full-time student status. Write an email to the Registrar's Office asking how to request a stamped digital or printed verification letter promptly.",
+      "recipient": "Ms. Denise Coleman, Associate Registrar (registrar@northgate.edu)",
+      "subject": "Request for Official Full-Time Enrollment Verification Letter",
+      "bullet_points": [
+        "Explain why you need the official enrollment verification document and your target deadline.",
+        "Ask whether the Registrar issues digitally signed PDF letters or physical sealed copies.",
+        "Inquire about processing times and any identity verification steps required."
+      ],
+      "sample_answer": "Dear Ms. Coleman,\n\nI am a full-time undergraduate student in my third year, and I am writing to request an official enrollment verification letter for an off-campus housing application.\n\nMy prospective landlord requires proof of full-time status for the upcoming academic year by Friday, August 9, in order to finalize my lease agreement. Could you let me know whether your office provides a digitally signed PDF letter through the student portal, or if I need to pick up a sealed paper copy in person?\n\nPlease also let me know the standard processing timeframe and whether I should attach a scan of my university ID. Thank you very much for your help.\n\nBest regards,\nAmara Diallo"
+    },
+    {
+      "id": "email_015",
+      "domain": "campus_admin",
+      "register": "formal",
+      "title": "Special Collections Microfilm Archive Access Request",
+      "scenario": "For your History senior thesis on 1960s municipal transit debates, you need to examine local newspaper reels stored in the university library's restricted Special Collections reading room. Write an email to the Head Archivist, Dr. Harriet Whitaker, requesting a reading room appointment and specifying the materials you need.",
+      "recipient": "Dr. Harriet Whitaker, Head of Library Special Collections (archives@northgate.edu)",
+      "subject": "Appointment Request: 1960s Municipal Transit Microfilm Reels",
+      "bullet_points": [
+        "Describe your senior thesis topic and specify the exact archival newspaper reels needed.",
+        "Propose two preferred weekday afternoon slots to visit the Special Collections reading room.",
+        "Ask about reading room rules regarding laptops, photography, or advance call slips."
+      ],
+      "sample_answer": "Dear Dr. Whitaker,\n\nI am a senior History major writing my honors thesis on local public transit debates between 1962 and 1968, and I would like to schedule an appointment to consult the Northgate Daily Herald microfilm reels in Special Collections.\n\nSpecifically, I am hoping to review the October–December 1965 and March–May 1967 issues covering the downtown subway referendum. Would you have availability in the reading room on Tuesday or Thursday next week between 1:30 PM and 4:30 PM?\n\nCould you also confirm whether researchers may bring laptops and take non-flash reference photos, or if I should submit electronic call slips ahead of time? Thank you for your assistance.\n\nSincerely,\nNoah Rosenberg"
+    },
+    {
+      "id": "email_016",
+      "domain": "campus_admin",
+      "register": "formal",
+      "title": "Campus Parking Citation Appeal",
+      "scenario": "Last Wednesday afternoon, you received a $45 parking ticket in Lot C while unloading heavy theater stage props, even though you had displayed a temporary loading pass issued by the Drama Department. Write an email to the Parking Services Appeals Coordinator explaining the situation and asking to dismiss the fine.",
+      "recipient": "Mr. Victor Delgado, Parking Services Appeals Coordinator (parking@northgate.edu)",
+      "subject": "Appeal of Parking Citation #PK-44918 (Lot C Loading Zone)",
+      "bullet_points": [
+        "Provide the citation number, date, and reason you were parked in the Lot C loading bay.",
+        "Explain that a valid departmental loading permit was placed on the vehicle dashboard.",
+        "Ask how to submit photos of the permit and request dismissal of the $45 fine."
+      ],
+      "sample_answer": "Dear Mr. Delgado,\n\nI am writing to formally appeal parking citation #PK-44918 ($45), which was issued to my vehicle in the Lot C service bay on Wednesday, October 9, at 3:15 PM.\n\nAt that time, I was unloading heavy wooden stage props for the Theater Department's autumn production and was parked for under twenty minutes. Before leaving my vehicle, I placed a yellow departmental loading permit on the driver-side dashboard, though it may have slid slightly below the windshield tint line.\n\nI have retained both the signed permit and a confirmation email from our stage manager. Could you let me know where to upload these documents so the citation can be reviewed and dismissed?\n\nRespectfully,\nGrace Lindqvist"
+    },
+    {
+      "id": "email_017",
+      "domain": "campus_admin",
+      "register": "formal",
+      "title": "Reporting Persistent Wi-Fi Outages in Science Annex",
+      "scenario": "Over the past five days, the campus Wi-Fi network in the second-floor study lounge of the Science Annex has dropped every twenty minutes, interrupting online quizzes and video lectures. Write an email to the Campus IT Network Operations Manager detailing the symptoms and requesting a technician inspection.",
+      "recipient": "Ms. Sharon Park, IT Network Operations Manager (itsupport@northgate.edu)",
+      "subject": "Repeated Wi-Fi Disconnections in Science Annex 2nd Floor Lounge",
+      "bullet_points": [
+        "Identify the exact building, floor, and Wi-Fi network experiencing repeated dropouts.",
+        "Describe the pattern of disconnections and how they affect multiple students' coursework.",
+        "Ask whether IT can inspect the local access point and provide an estimated timeline."
+      ],
+      "sample_answer": "Dear Ms. Park,\n\nI am writing to report a persistent wireless connectivity problem on the second floor of the Science Annex, specifically in the north study lounge near Room 214.\n\nSince Monday, both my laptop and phone—along with devices belonging to several classmates—have disconnected from the CampusSecure network roughly every twenty minutes, requiring a manual reconnect. This instability has interrupted timed online quizzes and live lecture streams during peak afternoon study hours.\n\nCould an IT technician inspect the ceiling access point in that lounge to verify whether a hardware reset or firmware update is needed? Please let me know if you need specific MAC addresses or timestamps, and when a check might take place.\n\nBest regards,\nTariq Mansour"
+    },
+    {
+      "id": "email_018",
+      "domain": "campus_admin",
+      "register": "formal",
+      "title": "Work-Study Hour Cap Inquiry After Grant Award",
+      "scenario": "You recently received a small summer departmental travel stipend and want to confirm whether that award reduces your Federal Work-Study eligibility or weekly hour cap during the spring semester. Write a clear email to your Financial Aid Counselor, Mr. Kenneth Porter, seeking clarification.",
+      "recipient": "Mr. Kenneth Porter, Senior Financial Aid Counselor (finaid@northgate.edu)",
+      "subject": "Question on Work-Study Eligibility Following Departmental Stipend",
+      "bullet_points": [
+        "Inform Mr. Porter of the amount and timing of your newly awarded travel stipend.",
+        "Ask whether the stipend impacts your current spring Work-Study award or weekly hours.",
+        "Request instructions on reporting external or departmental awards in the aid portal."
+      ],
+      "sample_answer": "Dear Mr. Porter,\n\nI hope you are doing well. I am writing to clarify how a recent departmental award might affect my Federal Work-Study eligibility for the remainder of the spring semester.\n\nYesterday, the Biology Department notified me that I received a $600 conference travel stipend to support my research presentation in April. Because I currently work 12 hours per week at the campus greenhouse under my Work-Study allocation, I want to ensure this stipend does not reduce my authorized earning limit or require cutting my shifts.\n\nCould you let me know if I need to report this departmental stipend through the financial aid portal, and whether my Work-Study cap remains unchanged?\n\nSincerely,\nChloe Bennett"
+    },
+    {
+      "id": "email_019",
+      "domain": "campus_admin",
+      "register": "formal",
+      "title": "Testing Accommodation Renewal With Disability Services",
+      "scenario": "Before final exams begin next month, you need to renew your approved extended-time and reduced-distraction testing accommodations through the Disability Resource Center. Because one of your courses uses a computer-based lab exam, you also want to verify how that format is handled. Write to your coordinator.",
+      "recipient": "Ms. Lauren Caldwell, Disability Resource Coordinator (drc@northgate.edu)",
+      "subject": "Final Exam Accommodation Renewal and Lab Format Inquiry",
+      "bullet_points": [
+        "Confirm which courses require final exam accommodation letters for the upcoming finals week.",
+        "Ask specifically how extended-time accommodations work for a computer-based coding exam.",
+        "Inquire about the deadline to submit final exam booking requests in the DRC portal."
+      ],
+      "sample_answer": "Dear Ms. Caldwell,\n\nI am writing to confirm my testing accommodations for the upcoming final exam period, which begins on December 9. I need to ensure my approved 1.5x extended time and reduced-distraction room settings are active for my Chemistry, Linear Algebra, and Data Structures finals.\n\nUnlike my written tests, Data Structures uses a browser-locked coding environment on campus workstations. Could you let me know whether the Disability Resource Center testing lab supports that software, or if my instructor should arrange an adjusted time limit directly?\n\nPlease also remind me of the final deadline to submit my exam reservation requests through the DRC portal so nothing is delayed. Thank you for your continued support.\n\nBest regards,\nSamir Kulkarni"
+    },
+    {
+      "id": "email_020",
+      "domain": "campus_admin",
+      "register": "semi-formal",
+      "title": "Evening Campus Shuttle Schedule Feedback",
+      "scenario": "Many evening lab students have noticed that the Blue Line campus shuttle leaves the Engineering Quad three minutes before 8:00 PM night classes finish, forcing a 25-minute wait in the cold. Write a constructive email to the Student Transit Operations Coordinator suggesting a minor departure adjustment.",
+      "recipient": "Devon Carter, Student Transit Operations Coordinator (transit@northgate.edu)",
+      "subject": "Suggestion for Blue Line Evening Shuttle Departure Time",
+      "bullet_points": [
+        "Explain the timing mismatch between 8:00 PM lab dismissals and the Blue Line shuttle.",
+        "Note how many students are affected and suggest shifting the stop departure by five minutes.",
+        "Ask whether ridership feedback is reviewed before next semester's route schedule."
+      ],
+      "sample_answer": "Hi Devon,\n\nThanks to your team for keeping the evening campus shuttles running smoothly this winter. I'm writing with a quick suggestion regarding the 7:57 PM Blue Line pickup at the Engineering Quad.\n\nSeveral evening chemistry and coding labs let out right at 8:00 PM, so about fifteen of us routinely miss the bus by three minutes and have to wait nearly half an hour for the next loop. Shifting that single departure back by just five minutes to 8:02 PM would help a large group of students get back to North Campus safely.\n\nAre you collecting rider feedback before finalizing next semester's schedule? Let me know if an online survey or petition would be useful!\n\nThanks,\nMei-Ling Hsu"
+    },
+    {
+      "id": "email_021",
+      "domain": "campus_admin",
+      "register": "formal",
+      "title": "Broken Keycard Reader at Engineering Lab Entrance",
+      "scenario": "Since yesterday evening, the electronic ID card reader at the side entrance of the Robotics Prototyping Lab has flashed red for all authorized students, preventing access to locked equipment. Write an urgent email to Campus Facilities reporting the malfunction, providing the exact door location, and asking about temporary access.",
+      "recipient": "Mr. Raymond Ortega, Campus Facilities Maintenance Lead (facilities@northgate.edu)",
+      "subject": "Urgent: Malfunctioning Card Reader at Engineering Building Door 104B",
+      "bullet_points": [
+        "Identify the exact building entrance and describe the red-light card reader malfunction.",
+        "Explain why prompt repair is important for authorized students with upcoming lab deadlines.",
+        "Ask for an estimated repair timeline and whether security can unlock the door temporarily."
+      ],
+      "sample_answer": "Dear Mr. Ortega,\n\nI am writing to report an access control malfunction at the east entrance of the Engineering Building, Door 104B, leading into the Robotics Prototyping Lab.\n\nSince yesterday at 6:00 PM, the electronic badge reader has flashed a solid red light and emitted a double beep whenever authorized students scan valid campus ID cards. Because our senior design teams have fabrication milestones due this Friday, losing evening access to the 3D printers and soldering stations is causing significant delays.\n\nCould Facilities dispatch a technician to inspect the reader today and provide an estimated repair window? In the meantime, would Campus Safety be able to grant temporary manual entry for verified lab members?\n\nSincerely,\nLucas Meyer"
+    },
+    {
+      "id": "email_022",
+      "domain": "campus_life",
+      "register": "semi-formal",
+      "title": "Proposing Cross-Club Coding and Design Workshop",
+      "scenario": "You are the vice president of the Digital Design Society and want to partner with the Robotics Club on a Saturday afternoon beginner workshop combining UI prototyping with hardware controls. Write an enthusiastic email to the Robotics Club President, Mateo Silva, pitching the collaboration and suggesting a quick planning chat.",
+      "recipient": "Mateo Silva, President, Northgate Robotics Club (robotics@northgate.edu)",
+      "subject": "Idea: Joint UI & Hardware Prototyping Workshop This Month?",
+      "bullet_points": [
+        "Pitch the joint workshop concept and explain how both clubs' members would benefit.",
+        "Outline what resources your club can contribute, such as snacks and design templates.",
+        "Suggest two meeting times next week to map out dates, rooms, and co-hosting roles."
+      ],
+      "sample_answer": "Hi Mateo,\n\nI hope midterms aren't keeping you too busy! As vice president of the Digital Design Society, I'd love to propose teaming up with the Robotics Club for a joint Saturday afternoon workshop later this month.\n\nWe could guide students through building a simple web dashboard to control basic Arduino sensors—your members get hands-on interface tips, and our designers learn how software connects to real hardware. Our club can cover pizza, promotional flyers, and starter Figma templates if your team can bring a few microcontroller kits.\n\nWould you have 20 minutes to grab coffee at the student union on Monday at 2:00 PM or Wednesday at 4:00 PM to brainstorm details?\n\nBest,\nAvery Jenkins"
+    },
+    {
+      "id": "email_023",
+      "domain": "campus_life",
+      "register": "formal",
+      "title": "Student Club Travel Budget Reallocation Request",
+      "scenario": "Your Debate Society had $800 approved in the fall budget for hotel rooms at an out-of-state tournament, but the tournament moved online, leaving unused funds. You want to reallocate $500 of that balance toward registration fees for two spring regional competitions. Write to the Student Activities Finance Director.",
+      "recipient": "Ms. Patricia Wu, Director of Student Activities Finance (clubfinance@northgate.edu)",
+      "subject": "Budget Reallocation Request: Northgate Debate Society",
+      "bullet_points": [
+        "Explain why the original $800 fall tournament lodging allocation went unused.",
+        "Specify how much funding you want to transfer and the exact spring registration purpose.",
+        "Ask which budget amendment forms and receipts must be submitted for committee approval."
+      ],
+      "sample_answer": "Dear Ms. Wu,\n\nOn behalf of the Northgate Debate Society, I am writing to request a budget reallocation for funds originally approved for our fall semester travel.\n\nBecause the November Atlantic Invitational shifted to a virtual format, our $800 hotel lodging allocation remains unspent. Rather than letting those funds sit idle, our executive board would like to transfer $500 into our spring registration line item so eight novice members can compete in two regional tournaments in February and March.\n\nCould you let me know which reallocation form we should file ahead of the Student Finance Committee's next review, and whether official tournament fee invoices are required upfront? Thank you for your guidance.\n\nSincerely,\nZainab Al-Mansoor"
+    },
+    {
+      "id": "email_024",
+      "domain": "campus_life",
+      "register": "semi-formal",
+      "title": "Pitching Campus Wellness Feature to Student Paper",
+      "scenario": "You noticed that many first-year students struggle to find affordable winter produce and cooking spaces on campus. You want to pitch a 700-word reported feature article on student cooking co-ops and campus pantry resources to the Campus Chronicle's Features Editor, Jonah Reed. Write a clear pitch email.",
+      "recipient": "Jonah Reed, Features Editor, The Campus Chronicle (features@northgatechronicle.edu)",
+      "subject": "Article Pitch: Affordable Winter Cooking & Student Pantry Resources",
+      "bullet_points": [
+        "Summarize your feature article angle and why it is timely for campus readers.",
+        "Mention two specific sources or student groups you plan to interview for the piece.",
+        "Propose a realistic draft deadline and offer to include original photos."
+      ],
+      "sample_answer": "Hi Jonah,\n\nI hope the new semester issue is coming together smoothly! I'm reaching out to pitch a 700-word feature for next week's Campus Life section focusing on how students eat well on a tight winter budget.\n\nI want to highlight the student-run North Hall cooking co-op alongside the expanded produce hours at the campus food pantry. I've already lined up interviews with the pantry's student director and a nutrition grad student who hosts weekly $3 meal-prep demos.\n\nIf the angle fits your upcoming lineup, I can file a clean first draft by next Wednesday afternoon along with two high-resolution photos from Friday's cooking workshop. Let me know what you think!\n\nBest,\nTessa Lindholm"
+    },
+    {
+      "id": "email_025",
+      "domain": "campus_life",
+      "register": "semi-formal",
+      "title": "Rescheduling Intramural Soccer Match Due to Exams",
+      "scenario": "Three starting players on your intramural co-ed soccer team have an unexpected evening Calculus exam that overlaps with Thursday's 7:00 PM match. Without them, your roster drops below the minimum player count. Write to the Intramural League Coordinator, Carlos Mendez, requesting a reschedule or substitute allowance.",
+      "recipient": "Carlos Mendez, Intramural Sports Coordinator (intramurals@northgate.edu)",
+      "subject": "Schedule Request: Thursday Co-Ed Soccer Match (Team Rovers)",
+      "bullet_points": [
+        "Explain why several players cannot attend Thursday's 7:00 PM soccer game.",
+        "Ask whether the match can move to Sunday evening if the opposing captain agrees.",
+        "Inquire about temporary free-agent substitute rules if rescheduling isn't possible."
+      ],
+      "sample_answer": "Hey Carlos,\n\nI'm captaining the Rovers in the Thursday Co-Ed Soccer league, and I ran into a sudden scheduling crunch for our 7:00 PM match this week.\n\nThree of our regular players just had a mandatory Calculus evening exam scheduled at 6:30 PM, leaving us with only six available teammates—one short of the seven-player minimum. If the opposing captain is open to it, could we move our game to one of the open turf slots on Sunday evening?\n\nAlternatively, if field permits are locked, are we allowed to pull two registered free-agent substitutes from the league pool so we don't have to forfeit? Thanks so much for helping us figure this out!\n\nBest,\nOwen Gallagher"
+    },
+    {
+      "id": "email_026",
+      "domain": "campus_life",
+      "register": "formal",
+      "title": "Inviting Faculty Advisor for Data Ethics Club Launch",
+      "scenario": "You and several classmates are founding a new student organization called the Responsible Computing Alliance to host monthly panels on AI privacy and tech policy. University rules require a faculty advisor before the club can receive recognition. Write a formal invitation to Dr. Ingrid Sorensen asking her to serve as advisor.",
+      "recipient": "Dr. Ingrid Sorensen, Professor of Information Policy (isorensen@northgate.edu)",
+      "subject": "Invitation to Serve as Faculty Advisor: Responsible Computing Alliance",
+      "bullet_points": [
+        "Introduce the mission and planned monthly activities of the new student organization.",
+        "Explain why Dr. Sorensen's background makes her an ideal faculty mentor.",
+        "Clarify the minimal time commitment required and offer to send the draft club charter."
+      ],
+      "sample_answer": "Dear Dr. Sorensen,\n\nA group of fellow Computer Science and Public Policy students are establishing a new student organization, the Responsible Computing Alliance, and we would be honored if you would consider serving as our faculty advisor.\n\nOur goal is to host monthly interdisciplinary discussions, speaker panels, and case competitions examining AI privacy, algorithmic fairness, and civic technology. Given your influential research on digital governance and your inspiring Ethics in Computing lectures, your mentorship would provide invaluable credibility and direction for our members.\n\nThe university requires only periodic signature approvals and optional attendance at two meetings per semester. If you are open to learning more, may I send our draft constitution and meet briefly next week?\n\nRespectfully,\nAnanya Krishnan"
+    },
+    {
+      "id": "email_027",
+      "domain": "campus_life",
+      "register": "semi-formal",
+      "title": "Offering to Lead Acoustic Jam Sessions",
+      "scenario": "You saw a flyer that the Campus Music Collective is looking for student volunteers to organize casual Friday afternoon acoustic jam sessions in the student lounge. Having played acoustic guitar and led campfire song circles for years, you want to offer to host the sessions. Write to the collective's coordinator, Benji Kwon.",
+      "recipient": "Benji Kwon, Coordinator, Campus Music Collective (musicclub@northgate.edu)",
+      "subject": "Volunteering to Host Friday Acoustic Jam Sessions",
+      "bullet_points": [
+        "Express your enthusiasm for leading the weekly Friday acoustic jam sessions.",
+        "Share your musical background and ideas for keeping beginners comfortable joining in.",
+        "Ask about available instruments, chord-chart folders, and room setup expectations."
+      ],
+      "sample_answer": "Hi Benji,\n\nI spotted your poster in the Music Building about bringing back Friday afternoon acoustic jam sessions, and I'd love to volunteer as the regular session host!\n\nI've played acoustic guitar and mandolin for six years and used to run relaxed folk circles back home. To make sure beginners feel welcome, I'd like to print simple four-chord lyric sheets each week and rotate song picks around the room so nobody feels put on the spot.\n\nDoes the collective already have spare acoustic guitars and music stands stored in the union closet, or should I encourage folks to bring their own gear? Let me know if we can chat for ten minutes before Friday's kickoff.\n\nCheers,\nSamira Haddad"
+    },
+    {
+      "id": "email_028",
+      "domain": "campus_life",
+      "register": "semi-formal",
+      "title": "Hackathon Hardware Lending and Dietary Inquiry",
+      "scenario": "You registered as a solo participant for next weekend's 24-hour Northgate Hackathon and hope to build an assistive smart-cane prototype. Before arriving, you need to ask the lead organizer, Priya Desai, about reserving microcontroller kits, finding teammates at the mixer, and confirming vegetarian meal options.",
+      "recipient": "Priya Desai, Lead Organizer, Northgate Hackathon (hack@northgate.edu)",
+      "subject": "Northgate Hackathon Questions: Hardware Kits, Teammates & Meals",
+      "bullet_points": [
+        "Ask whether ultrasonic sensors or Raspberry Pi kits can be reserved in advance.",
+        "Inquire about the team-formation mixer schedule for solo hackers looking for a group.",
+        "Confirm whether vegetarian and nut-free meal options will be clearly labeled."
+      ],
+      "sample_answer": "Hi Priya,\n\nI'm really excited to join next weekend's Northgate Hackathon! Since I registered solo and plan to build a low-cost obstacle-alert cane prototype, I had three quick logistical questions before Friday night.\n\nFirst, is there an online form to reserve an ultrasonic distance sensor and a Raspberry Pi from the hardware lab, or is lending first-come, first-served after kickoff? Second, what time does the team-formation mixer start for solo participants hoping to match with embedded engineers or UI designers?\n\nFinally, could you confirm whether vegetarian and nut-free meal options will be clearly labeled during midnight snacks and Saturday meals? Thanks a ton for organizing such a great event!\n\nBest,\nJulian Mercer"
+    },
+    {
+      "id": "email_029",
+      "domain": "campus_life",
+      "register": "formal",
+      "title": "Auditorium AV Equipment Request for Cultural Night",
+      "scenario": "Your International Student Association is hosting its annual Cultural Showcase in Grand Auditorium next month, featuring live folk music, spoken word, and projected videos. As event chair, write to the Student Union Operations Manager, Mr. Arthur Simmons, requesting specific microphones, lighting, and a technical rehearsal.",
+      "recipient": "Mr. Arthur Simmons, Student Union Operations Manager (unionops@northgate.edu)",
+      "subject": "AV Equipment & Tech Rehearsal Request: Cultural Showcase (Nov. 14)",
+      "bullet_points": [
+        "Specify the event date, venue, and exact audio-visual equipment needed on stage.",
+        "Request a 90-minute technical rehearsal slot with a union AV technician the evening prior.",
+        "Ask about deadline requirements for submitting stage cues and video files."
+      ],
+      "sample_answer": "Dear Mr. Simmons,\n\nI am writing on behalf of the International Student Association regarding our annual Cultural Showcase reserved in Grand Auditorium on Saturday, November 14, from 6:00 PM to 9:30 PM.\n\nBecause our program includes acoustic ensemble performances, poetry readings, and short documentary clips, we would like to request four wireless handheld microphones, two floor monitors, stage wash lighting, and HDMI projection hookup. We would also greatly appreciate scheduling a 90-minute technical rehearsal with a union AV technician on Friday evening to balance sound levels.\n\nCould you please let me know by what date our final video files and lighting cue sheet need to be submitted? Thank you for helping make this showcase a success.\n\nSincerely,\nKiran Deshmukh"
+    },
+    {
+      "id": "email_030",
+      "domain": "campus_life",
+      "register": "semi-formal",
+      "title": "Updating Peer Mentoring Pairing Survey Questions",
+      "scenario": "You serve as a senior peer mentor for incoming STEM transfer students, and several mentees mentioned that last year's matching survey overlooked commuting status and evening lab schedules. Write to the Peer Mentoring Program Lead, Elena Rostova, proposing two new survey questions before matching opens.",
+      "recipient": "Elena Rostova, Peer Mentoring Program Lead (peermentors@northgate.edu)",
+      "subject": "Quick Additions to Fall STEM Transfer Mentor Matching Survey",
+      "bullet_points": [
+        "Share feedback you gathered from last year's mentees about pairing challenges.",
+        "Propose two concrete questions to add regarding commuting status and schedule blocks.",
+        "Offer to review the updated Google Form and help test the matching spreadsheet."
+      ],
+      "sample_answer": "Hi Elena,\n\nHope you're having a smooth start to August! Before you send out the fall STEM transfer matching survey, I wanted to share a quick suggestion based on feedback from last year's cohort.\n\nSeveral commuter mentees mentioned that they struggled to meet mentors who lived in dorms and preferred late-night study sessions. Adding two short questions—one asking whether students commute or live on campus, and another checking preferred meeting windows (morning, midday, or evening)—could make pairings much stronger from week one.\n\nIf you'd like an extra pair of eyes, I'm happy to proofread the updated Google Form and help clean up the matching spreadsheet next week. Let me know what you think!\n\nBest,\nDylan Frazier"
+    },
+    {
+      "id": "email_031",
+      "domain": "workplace_internship",
+      "register": "formal",
+      "title": "Post-Interview Follow-Up With Software Recruiter",
+      "scenario": "Yesterday you completed your final technical interview for a summer Cloud Engineering Internship at Veridian Systems, and the interviewer mentioned an offer decision would follow soon. You have another deadline approaching in ten days. Write a courteous follow-up email to your recruiter, Ms. Monica Reyes.",
+      "recipient": "Ms. Monica Reyes, University Recruiting Specialist, Veridian Systems (mreyes@veridiansys.com)",
+      "subject": "Thank You & Timeline Inquiry: Cloud Engineering Intern Interview",
+      "bullet_points": [
+        "Thank Ms. Reyes and the engineering panel for yesterday's technical interview.",
+        "Briefly reiterate your enthusiasm for Veridian's cloud observability team.",
+        "Politely share your competing offer deadline and ask about the expected decision timeline."
+      ],
+      "sample_answer": "Dear Ms. Reyes,\n\nThank you very much for coordinating yesterday's final interview for the summer Cloud Engineering Internship at Veridian Systems. I truly enjoyed discussing distributed tracing architecture with the engineering panel.\n\nOur conversation reinforced my strong enthusiasm for joining the observability team, particularly given my recent university coursework building telemetry pipelines. I remain very excited about the opportunity to contribute to your upcoming summer projects.\n\nIn the interest of transparency, I wanted to share that I recently received another internship offer with a response deadline of Friday, February 21. Could you please let me know if Veridian anticipates finalizing decisions before that date? Thank you again for your time and consideration.\n\nSincerely,\nArjun Malhotra"
+    },
+    {
+      "id": "email_032",
+      "domain": "workplace_internship",
+      "register": "semi-formal",
+      "title": "Updating Sprint Lead on Blocked API Integration",
+      "scenario": "During your software engineering internship, you discovered that the staging authentication endpoint your frontend feature depends on is returning 502 errors, blocking your pull request. Rather than waiting idly, you created a local mock response schema. Write a concise update to your sprint lead, Derek Osei.",
+      "recipient": "Derek Osei, Engineering Team Lead, BrightPath Labs (dosei@brightpathlabs.com)",
+      "subject": "Sprint Update: Staging Auth Endpoint 502 & Local Mock Workaround",
+      "bullet_points": [
+        "Report the exact 502 error blocking the staging authentication endpoint since this morning.",
+        "Explain the local mock-data workaround you implemented to keep UI testing moving.",
+        "Ask who on the backend team owns that service and whether you should open a bug ticket."
+      ],
+      "sample_answer": "Hi Derek,\n\nQuick update on the user-profile ticket I'm wrapping up for this sprint: since 9:30 AM today, the staging `/v2/auth/session` endpoint has been returning intermittent 502 gateway errors, which blocks end-to-end integration testing on my pull request.\n\nSo I wouldn't lose momentum, I added a temporary JSON mock adapter behind a feature flag so our UI state tests and error banners can still be verified locally. Once staging stabilizes, I'll strip the flag before merging.\n\nDo you know which backend engineer owns the staging auth gateway right now, and should I log a formal Jira bug ticket with my request IDs before standup?\n\nThanks,\nNora Lindqvist"
+    },
+    {
+      "id": "email_033",
+      "domain": "workplace_internship",
+      "register": "formal",
+      "title": "Requesting Delayed Co-Op Start Date for Finals",
+      "scenario": "You recently accepted a fall data analytics co-op offer with Meridian Health, scheduled to start on August 26. However, your university's summer research symposium and final exam period run until August 28. Write a formal email to your HR manager, Mr. Phillip Grant, requesting to shift your start date by one week.",
+      "recipient": "Mr. Phillip Grant, Early Talent HR Manager, Meridian Health (pgrant@meridianhealth.org)",
+      "subject": "Request to Adjust Fall Co-Op Start Date (Offer #CO-209)",
+      "bullet_points": [
+        "Express excitement about joining Meridian Health and reference your original August 26 start date.",
+        "Explain the unavoidable overlap with your university final exam and research commitment.",
+        "Request shifting your onboarding date to Tuesday, September 3, while maintaining total co-op hours."
+      ],
+      "sample_answer": "Dear Mr. Grant,\n\nI am thrilled to be joining Meridian Health's Data Analytics team this fall under offer #CO-209. After reviewing my university's final academic calendar, however, I noticed a brief scheduling overlap with my scheduled August 26 start date.\n\nMy final summer term examination and mandatory research presentation take place on August 27 and August 28. Because attendance is required to complete my degree credits on time, I am writing to respectfully ask whether my onboarding date could be shifted by one week to Tuesday, September 3.\n\nI would be happy to extend my end date in December by five business days so my total co-op duration remains unchanged. Thank you very much for your flexibility.\n\nBest regards,\nClaire Duval"
+    },
+    {
+      "id": "email_034",
+      "domain": "workplace_internship",
+      "register": "semi-formal",
+      "title": "Requesting UX Wireframe Review From Mentor",
+      "scenario": "As a product design intern, you redesigned three mobile onboarding screens to reduce user drop-off at the notification permission step. Before Friday's wider stakeholder demo, you want quick constructive feedback from your mentor, Senior UX Designer Gina Torres. Write an email sharing the link and your specific questions.",
+      "recipient": "Gina Torres, Senior UX Designer, CanvasFlow (gtorres@canvasflow.com)",
+      "subject": "Feedback Request: Revised Mobile Onboarding Wireframes",
+      "bullet_points": [
+        "Summarize the main usability improvement you targeted in the revised onboarding flow.",
+        "Ask two specific questions about copy clarity and button hierarchy on screen two.",
+        "Propose a quick 15-minute desk or video review ahead of Friday's stakeholder demo."
+      ],
+      "sample_answer": "Hi Gina,\n\nI just wrapped up the second iteration of our mobile onboarding wireframes in Figma and would love your eyes on them before Friday's stakeholder walkthrough.\n\nTo address the drop-off we saw around notification permissions, I delayed the system prompt until screen three and added a plain-language benefit preview first. While reviewing screen two, I'm unsure whether the secondary \"Skip for now\" link looks too subtle for accessibility contrast, and whether the microcopy feels concise enough.\n\nDo you have 15 minutes tomorrow afternoon—say around 2:30 PM—to hop on a quick call or leave comments directly in the Figma file? Appreciate your mentorship!\n\nBest,\nSimon Cho"
+    },
+    {
+      "id": "email_035",
+      "domain": "workplace_internship",
+      "register": "formal",
+      "title": "Quarterly Customer Survey Summary for Strategy Director",
+      "scenario": "You spent the past two weeks analyzing 1,400 enterprise customer survey responses for your business operations internship. Your director, Ms. Camille Laurent, needs a crisp high-level summary before tomorrow's executive board review. Write a polished email highlighting key findings and attaching the dashboard link.",
+      "recipient": "Ms. Camille Laurent, Director of Product Strategy, Nimbus Cloud (claurent@nimbuscloud.com)",
+      "subject": "Q3 Customer Satisfaction Survey Synthesis Ahead of Board Review",
+      "bullet_points": [
+        "Present two headline quantitative takeaways from the 1,400 survey responses.",
+        "Highlight the top recurring customer feature request or friction point identified.",
+        "Provide the link to the visual slide deck and offer to prepare backup data tables."
+      ],
+      "sample_answer": "Dear Ms. Laurent,\n\nAhead of tomorrow's executive board review, I have completed the synthesis of our Q3 enterprise customer survey covering 1,400 responses.\n\nOverall Net Promoter Score rose from 41 to 47 this quarter, driven primarily by faster support ticket resolution times. However, 34 percent of mid-market respondents flagged complex billing-role permissions as their single biggest onboarding friction point, making self-serve admin presets our highest-impact request.\n\nI have uploaded the three-slide executive summary and interactive chart workbook to our shared Strategy folder. Please let me know if you would like me to pull segment-specific tables for the healthcare vertical before 9:00 AM tomorrow.\n\nBest regards,\nGabriel Santos"
+    },
+    {
+      "id": "email_036",
+      "domain": "workplace_internship",
+      "register": "semi-formal",
+      "title": "Booking Coworking Room for Client Usability Test",
+      "scenario": "Your remote-first startup team operates out of a shared coworking hub, and you need to reserve a soundproof meeting room next Wednesday for three back-to-back live user interviews. Write to the Coworking Community Coordinator, Tessa Alvarez, confirming room availability, guest check-in badges, and AV adapters.",
+      "recipient": "Tessa Alvarez, Community Coordinator, HarborWorks Coworking (hello@harborworks.co)",
+      "subject": "Room Booking & Guest Passes for Wednesday Usability Sessions",
+      "bullet_points": [
+        "Specify the date, hours, and soundproofing need for Room B during user interviews.",
+        "Confirm how three external interview participants should check in at the front desk.",
+        "Ask whether USB-C display adapters and spare power strips are available inside the room."
+      ],
+      "sample_answer": "Hi Tessa,\n\nHope your Tuesday is off to a great start! Our product team would like to reserve Conference Room B next Wednesday, May 14, from 1:00 PM to 4:30 PM for three back-to-back user research interviews.\n\nBecause we'll be recording participant audio, having a quiet, glass-walled room away from the espresso bar would be ideal. Could you let me know the front-desk check-in process for our three external guests so I can send them visitor QR codes ahead of time?\n\nAlso, does Room B already have a USB-C HDMI adapter and an extension strip for laptops, or should I grab extras from reception? Thanks for your help!\n\nBest,\nKayla Hoffman"
+    },
+    {
+      "id": "email_037",
+      "domain": "workplace_internship",
+      "register": "formal",
+      "title": "Software License Approval Request for Analytics Project",
+      "scenario": "For your supply-chain analytics internship, your manager asked you to build geospatial delivery heatmaps, which requires a temporary seat license for a mapping tool not yet installed on your corporate laptop. Write to the IT Procurement Lead, Mr. Lawrence Chen, requesting approval and noting security compliance.",
+      "recipient": "Mr. Lawrence Chen, IT Procurement & Security Lead, Apex Logistics (lchen@apexlogistics.com)",
+      "subject": "Software License Request: GeoPlot Pro Seat for Summer Analytics Project",
+      "bullet_points": [
+        "State the exact software tool and version needed and explain its business purpose.",
+        "Confirm that your direct manager approved the project and that no customer PII will be uploaded.",
+        "Ask about the procurement timeline and security review checklist required for installation."
+      ],
+      "sample_answer": "Dear Mr. Chen,\n\nI am a summer supply-chain analytics intern working under Director Sandra Miller, and I am writing to request a three-month seat license for GeoPlot Pro (v4.2) on my corporate workstation.\n\nMy primary assignment involves mapping regional warehouse delivery bottlenecks, and open-source spreadsheet tools cannot render multi-layered route density cleanly. Ms. Miller has endorsed this business need, and I confirm that all datasets used in the application will be strictly anonymized facility coordinates containing zero customer personally identifiable information.\n\nCould you please advise on the internal procurement form needed and the estimated turnaround time for IT security sign-off? Thank you for your assistance.\n\nSincerely,\nVictor Kovalenko"
+    },
+    {
+      "id": "email_038",
+      "domain": "workplace_internship",
+      "register": "semi-formal",
+      "title": "Sharing Onboarding Doc Updates With Fellow Intern",
+      "scenario": "You noticed several outdated database setup commands in the company's intern onboarding wiki and wrote clearer step-by-step notes while configuring your own machine. Because a new cohort intern, Neha Kapoor, starts next Monday, write her a welcoming email sharing your updated guide and offering a coffee chat.",
+      "recipient": "Neha Kapoor, Incoming Data Engineering Intern, FinCore (nkapoor@fincore.com)",
+      "subject": "Welcome to FinCore + Updated Local Setup Notes",
+      "bullet_points": [
+        "Welcome Neha to the Data Engineering team and introduce your current project briefly.",
+        "Point out two outdated wiki steps you fixed in your supplemental setup checklist.",
+        "Offer a 20-minute virtual onboarding buddy call on Monday afternoon to help her get started."
+      ],
+      "sample_answer": "Hi Neha,\n\nWelcome to the Data Engineering team at FinCore! I'm a current summer intern working on our streaming ingestion pipeline, and I wanted to share a quick setup note before your first day on Monday.\n\nA few Docker commands in the main onboarding wiki point to an older Python version and a retired test bucket, which cost me half a day last month. I put together an updated Notion checklist with the working environment variables and sample seed scripts so you can sail right through setup.\n\nWould you like to grab a quick 20-minute virtual coffee at 2:00 PM on Monday to walk through it together? Looking forward to meeting you!\n\nBest,\nIsaac Morales"
+    },
+    {
+      "id": "email_039",
+      "domain": "workplace_internship",
+      "register": "formal",
+      "title": "Client Notification of Revised Milestone Delivery Date",
+      "scenario": "As an associate project coordinator, you must inform an external client contact, Ms. Vanessa Hale, that unexpected third-party translation delays will push Friday's localized website prototype delivery to Tuesday afternoon. Write a transparent, reassuring email explaining the cause, the revised date, and how quality checks remain intact.",
+      "recipient": "Ms. Vanessa Hale, Marketing Director, Solstice Retail (vhale@solsticeretail.com)",
+      "subject": "Schedule Update: Localized Web Prototype Milestone Delivery",
+      "bullet_points": [
+        "Inform Ms. Hale promptly that Friday's prototype delivery will move to Tuesday at 3:00 PM.",
+        "Explain that a third-party Spanish and French localization review caused the brief delay.",
+        "Reassure her that visual QA is already complete and offer a mid-week status preview."
+      ],
+      "sample_answer": "Dear Ms. Hale,\n\nI am writing to share a brief schedule adjustment regarding the localized website prototype originally scheduled for delivery this Friday.\n\nWhile our engineering and visual quality assurance checks finished on time, our external localization partner requested two additional business days to verify legal terminology across the Spanish and French checkout pages. Rather than sending incomplete copy, we propose delivering the fully reviewed build on Tuesday, October 22, by 3:00 PM.\n\nIn the meantime, our English staging environment is ready if your team would like an early visual walkthrough tomorrow afternoon. Thank you very much for your patience and partnership.\n\nSincerely,\nSophia Nguyen"
+    },
+    {
+      "id": "email_040",
+      "domain": "workplace_internship",
+      "register": "formal",
+      "title": "Requesting Shadow Day With Cloud Infrastructure Manager",
+      "scenario": "Your 12-week software QA internship ends in three weeks, and you are strongly interested in transitioning toward Site Reliability Engineering full time after graduation. Write a polite email to the Cloud Infrastructure Manager, Mr. Omar Farooq, asking to shadow an incident-response or deployment review meeting before your term concludes.",
+      "recipient": "Mr. Omar Farooq, Cloud Infrastructure Manager, Northstar Tech (ofarooq@northstartech.com)",
+      "subject": "Request for Brief Shadowing Session Before Internship Concludes",
+      "bullet_points": [
+        "Introduce your current QA internship role and express interest in Site Reliability Engineering.",
+        "Ask permission to silently observe a weekly deployment review or incident postmortem.",
+        "Suggest two flexible morning or afternoon windows over the next two weeks."
+      ],
+      "sample_answer": "Dear Mr. Farooq,\n\nI hope your week is going well. I am currently completing a 12-week Software QA internship on the Checkout team, and with three weeks left in my term, I am hoping to learn more about Site Reliability Engineering.\n\nMy QA work debugging flaky container tests sparked a strong interest in production resilience and cloud automation. Would you be open to letting me silently observe one of your team's weekly deployment reviews or an upcoming architecture planning meeting?\n\nI am flexible on Tuesday mornings or Thursday afternoons over the next two weeks and would welcome even a 15-minute informational chat afterward. Thank you very much for considering my request.\n\nBest regards,\nJaden Park"
+    },
+    {
+      "id": "email_041",
+      "domain": "community_service",
+      "register": "semi-formal",
+      "title": "Offering Bilingual Assistance at Food Pantry",
+      "scenario": "You volunteer occasionally at the Oakwood Neighborhood Food Pantry and noticed that several Spanish-speaking families struggle to read nutritional labels and registration forms on Saturday mornings. Write to the Saturday Shift Lead, Rosa Morales, offering to serve as a bilingual intake greeter twice a month.",
+      "recipient": "Rosa Morales, Saturday Shift Lead, Oakwood Food Pantry (volunteers@oakwoodpantry.org)",
+      "subject": "Offering Bilingual Check-In Help for Saturday Pantry Shifts",
+      "bullet_points": [
+        "Share what you noticed regarding Spanish-speaking families during Saturday pantry check-ins.",
+        "Offer your bilingual Spanish-English skills as a dedicated intake greeter twice a month.",
+        "Ask whether translated nutrition flyers exist or if you can help draft simple signs."
+      ],
+      "sample_answer": "Hi Rosa,\n\nThanks for organizing another smooth distribution shift last Saturday! While helping at the produce tables, I noticed several Spanish-speaking families had questions about the new intake forms and dietary allergy labels.\n\nSince I'm fluent in both Spanish and English, I'd love to step into a dedicated bilingual check-in greeter role on the first and third Saturdays of each month starting in April. That way, newcomers can ask questions comfortably without slowing down the main line.\n\nDo you already have translated pantry signs stored in the office, or would it help if I drafted a few simple bilingual shelf cards before my next shift?\n\nBest,\nMateo Delgado"
+    },
+    {
+      "id": "email_042",
+      "domain": "community_service",
+      "register": "formal",
+      "title": "Proposing Senior Digital Literacy Workshop at Library",
+      "scenario": "You have experience teaching grandparents and community elders how to spot phishing emails and use telehealth portals safely. You want to propose a free two-part Saturday morning workshop series at the Westside Public Library. Write a formal proposal email to the Branch Director, Ms. Carolyn Huang.",
+      "recipient": "Ms. Carolyn Huang, Branch Director, Westside Public Library (chuang@westsidepl.org)",
+      "subject": "Volunteer Proposal: Free Digital Safety Workshops for Older Adults",
+      "bullet_points": [
+        "Outline the topics and practical focus of your proposed two-part digital literacy series.",
+        "Describe your relevant teaching experience and the printed large-print handouts you will bring.",
+        "Ask about room availability on Saturday mornings and background check requirements."
+      ],
+      "sample_answer": "Dear Ms. Huang,\n\nI am a local software engineer and frequent Westside branch patron, and I am writing to propose hosting a free two-part digital safety workshop series for older adults this summer.\n\nEach 60-minute session would cover practical, everyday skills: recognizing common text and email scams in week one, and navigating healthcare patient portals securely in week two. Having led similar beginner tech clinics at my neighborhood community center, I will provide large-print step-by-step handouts so participants can practice comfortably at their own pace.\n\nCould you let me know if your multipurpose room has availability on two Saturday mornings in July, and what volunteer background check steps the library requires?\n\nSincerely,\nRachel Kim"
+    },
+    {
+      "id": "email_043",
+      "domain": "community_service",
+      "register": "semi-formal",
+      "title": "Community Garden Tool Drop-Off and Rain Date",
+      "scenario": "Your local community garden is hosting a spring raised-bed build this Saturday, and a neighbor donated four wheelbarrows and cedar lumber that you offered to haul in your pickup truck. Write to the Community Garden Coordinator, Greg Holloway, confirming drop-off timing and checking the forecast rain plan.",
+      "recipient": "Greg Holloway, Coordinator, Cedar Street Community Garden (garden@cedarstreet.org)",
+      "subject": "Saturday Tool Drop-Off Time & Rain Plan for Raised-Bed Build",
+      "bullet_points": [
+        "Confirm the lumber and wheelbarrows you are transporting and ask where to park for unloading.",
+        "Ask whether tools should arrive 30 minutes early before the main volunteer group checks in.",
+        "Check what the backup rain date or tarp plan is if heavy showers hit Saturday morning."
+      ],
+      "sample_answer": "Hi Greg,\n\nGood news—I picked up the donated cedar planks and four wheelbarrows from the hardware co-op this afternoon, and everything is loaded up for Saturday's raised-bed build!\n\nShould I pull into the north alley gate around 8:30 AM—half an hour before the main volunteer check-in—so we can unload safely before folks arrive? Let me know which gate key code is active right now.\n\nAlso, since the forecast shows a 50 percent chance of morning showers, are we still pushing ahead under pop-up canopies or shifting to Sunday's rain date? Just want to plan my truck schedule accordingly.\n\nCheers,\nToby Martinez"
+    },
+    {
+      "id": "email_044",
+      "domain": "community_service",
+      "register": "formal",
+      "title": "Museum Weekend Docent Assistant Application",
+      "scenario": "The City Natural History Museum is recruiting weekend volunteer docent assistants for its newly opened Renewable Oceans gallery. You have a background in marine ecology and public speaking, and want to apply for Sunday afternoon shifts. Write a formal application email to the Volunteer Programs Manager, Dr. Diane Alcott.",
+      "recipient": "Dr. Diane Alcott, Volunteer Programs Manager, City Natural History Museum (dalcott@citynhm.org)",
+      "subject": "Application for Weekend Volunteer Docent Assistant (Oceans Gallery)",
+      "bullet_points": [
+        "Express your interest in the Renewable Oceans gallery docent assistant role.",
+        "Highlight your background in environmental science and experience guiding youth groups.",
+        "Specify your Sunday afternoon availability and inquire about upcoming training dates."
+      ],
+      "sample_answer": "Dear Dr. Alcott,\n\nI am writing to apply for the weekend Volunteer Docent Assistant position supporting the City Natural History Museum's new Renewable Oceans gallery.\n\nWith an undergraduate concentration in marine ecology and two summers spent leading tidal-pool education walks for middle-school campers, I am eager to help visitors engage thoughtfully with the interactive reef and ocean-energy exhibits. I thoroughly enjoy translating complex scientific concepts into accessible stories for families and young learners.\n\nI am reliably available every Sunday from 12:30 PM to 5:00 PM beginning next month. Could you please share the dates for the next volunteer orientation and inform me where to submit my formal application packet?\n\nRespectfully,\nHana Sato"
+    },
+    {
+      "id": "email_045",
+      "domain": "community_service",
+      "register": "semi-formal",
+      "title": "Confirming Volunteers and Supplies for Riverbank Cleanup",
+      "scenario": "You helped recruit eight coworkers to join next Sunday's annual Riverbank Cleanup led by Captain Leo Brennan. You want to confirm final headcount, check whether heavy-duty gloves and trash grabbers are provided for everyone, and offer to bring extra bottled water jugs. Write a clear update email.",
+      "recipient": "Leo Brennan, Cleanup Captain, ClearRiver Alliance (lbrennan@clearriver.org)",
+      "subject": "Final Headcount & Supply Check for Sunday Riverbank Cleanup",
+      "bullet_points": [
+        "Confirm the final headcount of eight coworkers joining your cleanup crew on Sunday.",
+        "Ask whether work gloves, trash bags, and litter grabbers are provided at the trailhead.",
+        "Offer to bring two five-gallon water coolers and biodegradable cups for the volunteers."
+      ],
+      "sample_answer": "Hi Leo,\n\nLooking forward to joining the Riverbank Cleanup this Sunday morning! I wanted to confirm our final crew count: eight teammates from my office have signed the digital waiver and will meet your group at the East Trailhead at 9:00 AM.\n\nCould you let me know if ClearRiver Alliance will have enough work gloves, heavy-duty contractor bags, and litter grabbers on-site for everyone, or should I ask folks to bring their own garden gloves?\n\nAlso, since it's supposed to warm up by midday, I'd be happy to bring two filled five-gallon water coolers and paper cups for the refill station. Let me know if that helps!\n\nThanks,\nNadia Petrov"
+    },
+    {
+      "id": "email_046",
+      "domain": "community_service",
+      "register": "formal",
+      "title": "Municipal Permit Inquiry for Charity 5K Fun Run",
+      "scenario": "Your neighborhood youth literacy nonprofit plans to host a small 150-participant charity 5K walk/run along the Riverside Park paved loop in October. As the volunteer event coordinator, write to the City Parks Special Events Officer, Mr. Robert Gaines, asking about permit deadlines, liability insurance, and water-station rules.",
+      "recipient": "Mr. Robert Gaines, Special Events Officer, City Parks Department (permits@cityparks.gov)",
+      "subject": "Permit Inquiry: Neighborhood Literacy Charity 5K in Riverside Park",
+      "bullet_points": [
+        "Describe the proposed event date, expected attendance, and paved trail route.",
+        "Ask about the special event permit application deadline and required liability insurance.",
+        "Inquire about park rules regarding temporary water tables and directional chalk signage."
+      ],
+      "sample_answer": "Dear Mr. Gaines,\n\nOn behalf of the ReadForward Community Coalition, I am writing to inquire about municipal permitting requirements for a small charity 5K fun run we plan to host along the Riverside Park paved loop on Saturday, October 12.\n\nWe anticipate approximately 150 participants between 8:00 AM and 11:00 AM and do not require any street closures outside the park trail. Could you please clarify the application deadline for a Category B park permit and specify the minimum liability insurance coverage required for nonprofit events?\n\nAdditionally, may we set up two temporary folding water tables and use washable sidewalk chalk for mile markers? Thank you very much for your guidance.\n\nSincerely,\nDavid Navarro"
+    },
+    {
+      "id": "email_047",
+      "domain": "community_service",
+      "register": "semi-formal",
+      "title": "Math Tutoring Schedule Swap and Progress Note",
+      "scenario": "You volunteer every Tuesday evening tutoring eighth-grade students in algebra at the Maplewood Youth Center. Next Tuesday you have an out-of-town work conference, so another volunteer agreed to cover your slot. Write to the Tutoring Coordinator, Laura Bell, confirming the swap and leaving quick notes on your student's progress.",
+      "recipient": "Laura Bell, Tutoring Coordinator, Maplewood Youth Center (tutoring@maplewoodyouth.org)",
+      "subject": "Tuesday Algebra Shift Coverage + Quick Notes on Jordan M.",
+      "bullet_points": [
+        "Confirm your upcoming absence next Tuesday and name the volunteer covering your shift.",
+        "Share a brief progress update on the specific algebra topics your student mastered this week.",
+        "Mention which practice worksheet pages the substitute tutor should review next."
+      ],
+      "sample_answer": "Hi Laura,\n\nI wanted to give you a quick heads-up that I'll be out of town at a work conference next Tuesday, November 5. Thankfully, Trevor Hayes offered to cover my 6:00 PM algebra slot, and I've already shared my folder link with him.\n\nOn a bright note, my student Jordan M. made awesome strides with linear graphing today and solved slope-intercept word problems independently by the end of our hour. Next week, it would be great if Trevor could start him on pages 14 and 15 of the systems-of-equations packet while keeping confidence high.\n\nI'll be back in person the following Tuesday—thanks for everything!\n\nBest,\nLydia Chen-Wright"
+    },
+    {
+      "id": "email_048",
+      "domain": "community_service",
+      "register": "formal",
+      "title": "Donating Refurbished Laptops to Youth STEM Nonprofit",
+      "scenario": "Your civic tech volunteer group collected, wiped, and installed Linux learning software on 18 gently used corporate laptops. You want to donate the machines to BrightFutures STEM Academy. Write a formal email to the Executive Director, Ms. Brenda Ortiz, detailing the hardware specs and arranging delivery.",
+      "recipient": "Ms. Brenda Ortiz, Executive Director, BrightFutures STEM Academy (bortiz@brightfuturesstem.org)",
+      "subject": "Offer of 18 Refurbished Laptops for Youth Coding Programs",
+      "bullet_points": [
+        "Describe the quantity, specifications, and pre-installed educational software on the laptops.",
+        "Confirm that all hard drives were securely wiped and chargers are included.",
+        "Ask whether the academy needs these units and propose delivery dates next week."
+      ],
+      "sample_answer": "Dear Ms. Ortiz,\n\nI am writing on behalf of our local civic technology volunteer group to offer a donation of 18 refurbished laptops for BrightFutures STEM Academy's after-school coding workshops.\n\nAll units feature 16 GB of RAM, solid-state drives, and newly installed batteries. Each laptop has been securely wiped to industry standards, equipped with an original power adapter, and configured with offline Python, Scratch, and web-development tools so students can practice safely without constant internet access.\n\nIf your classrooms can make use of these machines, we would be delighted to deliver them next Wednesday or Friday afternoon. Please let me know if your staff would like a full inventory sheet beforehand.\n\nSincerely,\nKenneth Wu"
+    },
+    {
+      "id": "email_049",
+      "domain": "community_service",
+      "register": "semi-formal",
+      "title": "Animal Shelter Evening Dog-Walking Protocol Inquiry",
+      "scenario": "You recently completed general orientation at the Valley Animal Shelter and signed up for your first Tuesday evening dog-walking shift. Before arriving, you want to double-check kennel color-coding rules, rainy-weather indoor play options, and appropriate footwear with the Volunteer Lead, Jenna Kowalski.",
+      "recipient": "Jenna Kowalski, Volunteer Lead, Valley Animal Shelter (volunteers@valleyanimalshelter.org)",
+      "subject": "Quick Questions Before My First Tuesday Evening Dog-Walking Shift",
+      "bullet_points": [
+        "Confirm your upcoming Tuesday 5:30 PM shift and excitement to begin volunteering.",
+        "Ask about the kennel color-tag system indicating which dogs new volunteers can walk.",
+        "Check what indoor enrichment activities apply if heavy rain cancels outdoor yard time."
+      ],
+      "sample_answer": "Hi Jenna,\n\nI'm excited to start my first regular dog-walking shift at the shelter this coming Tuesday at 5:30 PM! Before I clock in, I wanted to double-check a couple of quick details from orientation.\n\nIf I remember correctly, new green-badge volunteers should stick to dogs marked with green or yellow kennel cards—could you confirm where the updated daily walking binder sits? Also, if Tuesday's evening thunderstorms keep us out of the fenced yard, do we switch to indoor puzzle feeders and hallway leash practice instead?\n\nI'll wear closed-toe waterproof sneakers and bring my volunteer badge. See you Tuesday!\n\nBest,\nErin Callahan"
+    },
+    {
+      "id": "email_050",
+      "domain": "community_service",
+      "register": "formal",
+      "title": "Accessibility Redesign Offer for Regional Blood Bank",
+      "scenario": "While booking a blood donation appointment online, you noticed that the Regional Blood Bank's donor eligibility FAQ page lacks proper screen-reader headings and mobile contrast, making it hard for visually impaired donors to navigate. As an accessibility-focused web developer, write to the Communications Director offering pro-bono improvements.",
+      "recipient": "Mr. Jonathan Reeves, Director of Communications, Metro Blood Alliance (jreeves@metroblood.org)",
+      "subject": "Pro-Bono Web Accessibility Offer for Donor Eligibility FAQ Page",
+      "bullet_points": [
+        "Politely identify two specific accessibility barriers on the current donor FAQ webpage.",
+        "Offer your pro-bono web development assistance to improve contrast and screen-reader structure.",
+        "Provide a realistic timeline for sharing a non-invasive markup audit for their team to review."
+      ],
+      "sample_answer": "Dear Mr. Reeves,\n\nI recently scheduled an appointment through the Metro Blood Alliance website and greatly appreciate how easy your booking calendar is to use. While reviewing your donor eligibility FAQ page, however, I noticed a few technical accessibility barriers—specifically low text contrast on mobile screens and missing semantic heading tags for screen-reader users.\n\nAs a front-end developer specializing in web accessibility compliance, I would love to volunteer a few hours pro bono to help improve those sections so more prospective donors can read eligibility guidelines effortlessly.\n\nIf your communications team is open to it, I can prepare a brief, non-invasive audit with drop-in HTML fixes by next Friday for your internal web staff to review.\n\nBest regards,\nMiriam Al-Hashimi"
     }
   ],
   "academic_discussion": [
     {
       "id": "acad_001",
+      "domain": "business_work",
       "course": "Organizational Behavior & Business Management",
       "professor_question": "Many corporations are currently deciding whether to mandate a full return to physical offices or maintain flexible remote working policies. From an organizational perspective, do you believe businesses benefit more from fully in-person offices or from allowing flexible remote work? Give reasons to support your view.",
       "student_a": {
@@ -57,6 +769,7 @@
     },
     {
       "id": "acad_002",
+      "domain": "environment_urban",
       "course": "Urban Planning & Environmental Policy",
       "professor_question": "To curb urban greenhouse gas emissions, municipal governments must allocate limited budgets. Should cities prioritize subsidizing electric passenger vehicles or expanding public transit infrastructure (such as light rail and electric buses)? Explain your position.",
       "student_a": {
@@ -71,6 +784,7 @@
     },
     {
       "id": "acad_003",
+      "domain": "tech_ai",
       "course": "Philosophy of Education & Technology",
       "professor_question": "Generative artificial intelligence tools can now draft essays, summarize complex literature, and solve mathematical proofs. Should universities strictly restrict generative AI use to preserve traditional critical thinking, or should they actively integrate AI tools into coursework and evaluation?",
       "student_a": {
@@ -81,7 +795,712 @@
         "name": "Sophia",
         "stance": "Universities must integrate AI immediately since students will inevitably use these tools in their professional careers, making AI literacy an essential modern competency."
       },
-      "sample_answer": "While David raises a legitimate concern regarding the risk of cognitive atrophy if students bypass foundational research exercises, I align with Sophia in advocating for proactive integration over blanket bans. In modern professional environments, generative AI operates as an ubiquitous cognitive amplifier; therefore, universities do students a disservice if they fail to cultivate prompt engineering, critical fact-checking, and ethical oversight. Rather than assigning generic summary essays that AI can trivially solve, educators can design assignments requiring students to critically critique AI-generated arguments, identify hallucinations, and defend refined analytical theses. By integrating AI into coursework, institutions foster true digital literacy while preserving rigorous intellectual inquiry."
+      "sample_answer": "While David raises a legitimate concern regarding the risk of cognitive atrophy if students bypass foundational research exercises, I align with Sophia in advocating for proactive integration over blanket bans. In modern professional environments, generative AI operates as a ubiquitous cognitive amplifier; therefore, universities do students a disservice if they fail to cultivate prompt engineering, critical fact-checking, and ethical oversight. Rather than assigning generic summary essays that AI can trivially solve, educators can design assignments requiring students to critically critique AI-generated arguments, identify hallucinations, and defend refined analytical theses. By integrating AI into coursework, institutions foster true digital literacy while preserving rigorous intellectual inquiry."
+    },
+    {
+      "id": "acad_004",
+      "domain": "tech_ai",
+      "course": "Artificial Intelligence Governance & Policy",
+      "professor_question": "As foundational artificial intelligence models grow more capable, researchers debate whether developers should release model weights openly to the public or keep leading systems proprietary. From a societal and scientific standpoint, should open-source AI development be encouraged or strictly restricted? Explain your position.",
+      "student_a": {
+        "name": "Mei",
+        "stance": "Open-source models accelerate scientific discovery, enable independent safety audits, and prevent a handful of tech monopolies from controlling critical infrastructure."
+      },
+      "student_b": {
+        "name": "Liam",
+        "stance": "Releasing powerful model weights publicly poses severe security risks because malicious actors can strip away safety guardrails to automate cyberattacks or disinformation."
+      },
+      "sample_answer": "While Liam rightly highlights the danger of malicious actors exploiting unrestricted model weights, I agree with Mei that open-source AI development should be actively encouraged rather than broadly banned. Proprietary secrecy rarely guarantees security; instead, it concentrates immense power in a few corporations while depriving academic researchers of the transparency needed to uncover subtle algorithmic flaws. When independent scientists can inspect model weights, vulnerabilities are identified and patched far faster, much like in open-source cryptography or Linux operating systems. Furthermore, open ecosystems lower barriers for hospitals, universities, and small startups in developing nations to customize tools for local languages and medical diagnostics without paying prohibitive licensing fees. Rather than halting open releases, regulators should enforce targeted safeguards around high-risk biological or cyber capabilities while preserving open scientific collaboration."
+    },
+    {
+      "id": "acad_005",
+      "domain": "tech_ai",
+      "course": "Robotics & Urban Logistics",
+      "professor_question": "Several metropolitan areas have started permitting autonomous sidewalk delivery robots and aerial delivery drones to handle last-mile e-commerce orders. Should city governments welcome autonomous delivery fleets to modernize urban logistics, or restrict them from public spaces? Support your viewpoint with reasons.",
+      "student_a": {
+        "name": "Tariq",
+        "stance": "Autonomous delivery units reduce double-parked delivery vans, lower carbon emissions, and make grocery and pharmacy deliveries faster and cheaper for mobility-limited residents."
+      },
+      "student_b": {
+        "name": "Hannah",
+        "stance": "Sidewalk robots clutter narrow pedestrian walkways, endanger visually impaired residents, and displace human couriers who rely on delivery work for income."
+      },
+      "sample_answer": "Although Hannah raises valid concerns about sidewalk accessibility and labor displacement, I align with Tariq in supporting regulated adoption of autonomous delivery fleets. Traditional last-mile logistics relies heavily on diesel vans that double-park in bike lanes, worsen traffic bottlenecks, and emit disproportionate urban pollutants. Replacing short trips under two miles with lightweight electric robots directly improves street safety and air quality. Moreover, for elderly citizens or individuals recovering from surgery, affordable on-demand delivery of prescriptions and fresh produce can significantly enhance independent living. To address Hannah's worry about crowded sidewalks, municipalities can designate curb-lane micro-corridors and require strict speed caps, audio cues, and yield sensors around wheelchairs and white canes. By combining clear spatial rules with workforce transition programs, cities can capture efficiency gains without sacrificing pedestrian equity."
+    },
+    {
+      "id": "acad_006",
+      "domain": "tech_ai",
+      "course": "Digital Ethics & Public Security",
+      "professor_question": "Airports, train stations, and public venues increasingly deploy automated facial recognition systems to verify identities and screen crowds. Should governments permit widespread facial recognition in public transit hubs, or prohibit its use in civilian spaces? Explain your reasoning.",
+      "student_a": {
+        "name": "Priya",
+        "stance": "Automated biometric screening speeds up boarding bottlenecks and helps authorities locate missing persons or prevent violent threats in crowded transit centers."
+      },
+      "student_b": {
+        "name": "Lucas",
+        "stance": "Continuous public facial scanning erodes civil liberties, normalizes mass surveillance, and disproportionately misidentifies minority populations due to biased training datasets."
+      },
+      "sample_answer": "While Priya points out that biometric gates can streamline passenger queues, I strongly agree with Lucas that governments should prohibit automated facial recognition in general public transit spaces. Unlike a physical ticket or passport check, passive facial scanning captures sensitive biometric data from every passerby without meaningful consent, creating an irreversible surveillance infrastructure. Even minor error rates become dangerous at scale: when systems scan millions of commuters daily, false positives inevitably subject innocent travelers—especially women and people of color—to unwarranted police stops and wrongful detentions. Furthermore, centralized biometric databases are prime targets for state overreach and cyber breaches, since individuals cannot change their faces the way they reset compromised passwords. Public safety in transit hubs is better achieved through well-trained human staff, physical barrier design, and opt-in boarding passes rather than ubiquitous biometric tracking."
+    },
+    {
+      "id": "acad_007",
+      "domain": "tech_ai",
+      "course": "Human-Computer Interaction & Labor",
+      "professor_question": "Large employers increasingly rely on automated software to screen resumes, score video interviews, and rank job applicants before a human recruiter ever sees them. Do algorithmic hiring tools make recruitment fairer and more efficient, or do they introduce unacceptable risks for job seekers?",
+      "student_a": {
+        "name": "Kenji",
+        "stance": "Algorithmic screening processes thousands of applications rapidly, applies consistent criteria to every candidate, and can hide demographic details that trigger unconscious human bias."
+      },
+      "student_b": {
+        "name": "Nadia",
+        "stance": "Automated hiring models learn from historical company data, which quietly reproduces past gender and racial disparities while penalizing qualified applicants with non-traditional backgrounds."
+      },
+      "sample_answer": "Although Kenji makes a fair argument that human recruiters are prone to fatigue and unconscious prejudice, I share Nadia's concern that automated hiring systems currently pose serious fairness risks. Machine learning models do not invent neutral standards; they optimize for patterns found in past hiring records, often penalizing career gaps, regional dialects, or community college degrees that correlate with protected demographic groups. In addition, opaque scoring algorithms deprive rejected applicants of transparent feedback, leaving them unable to challenge flawed assessments of facial expressions or keyword phrasing. For example, a brilliant software engineer with a non-linear career path may be filtered out before demonstrating actual coding competence. Rather than delegating gatekeeping to black-box algorithms, employers should use structured work-sample tests and anonymized human review panels to evaluate skills fairly."
+    },
+    {
+      "id": "acad_008",
+      "domain": "tech_ai",
+      "course": "Media Technology & Information Law",
+      "professor_question": "With realistic synthetic images, audio, and video circulating widely online, lawmakers are considering requiring technology companies to embed permanent digital watermarks in all AI-generated media. Is mandatory watermarking an effective solution to synthetic misinformation, or is it impractical? Give reasons for your answer.",
+      "student_a": {
+        "name": "Mateo",
+        "stance": "Mandatory cryptographic watermarking helps newsrooms and ordinary users verify authentic footage immediately, slowing down viral election hoaxes and financial scams."
+      },
+      "student_b": {
+        "name": "Chloe",
+        "stance": "Determined bad actors can easily strip watermarks or run unwatermarked open software, creating a false sense of security that lulls viewers into trusting unlabeled fakes."
+      },
+      "sample_answer": "While Chloe is right that sophisticated bad actors can strip metadata from files, I agree with Mateo that mandatory digital watermarking—especially cryptographic provenance standards—remains an indispensable safeguard. No security measure works with perfection; seatbelts and locks do not prevent every accident or theft, yet they dramatically raise the friction required to cause harm. When major platforms automatically embed and verify cryptographic content credentials, mainstream social feeds can instantly flag altered political speeches or fabricated disaster photos before they reach millions of casual viewers. More importantly, cryptographic provenance flips the verification burden: journalists, courts, and emergency agencies can affirmatively prove that a photo came straight from a verified camera sensor rather than guessing what is synthetic. Combining provenance standards with public media literacy offers far stronger protection than doing nothing."
+    },
+    {
+      "id": "acad_009",
+      "domain": "tech_ai",
+      "course": "Technology Policy & Consumer Economics",
+      "professor_question": "Many electronics manufacturers design smartphones and laptops with glued batteries and proprietary diagnostic software, limiting repairs to authorized service centers. Should governments pass strict right-to-repair laws requiring companies to supply parts and schematics to independent shops and consumers?",
+      "student_a": {
+        "name": "Zainab",
+        "stance": "Right-to-repair legislation extends device lifespans, saves consumers money, and sharply reduces toxic electronic waste dumped into landfills."
+      },
+      "student_b": {
+        "name": "Noah",
+        "stance": "Mandatory third-party repair access threatens intellectual property, compromises device waterproofing and battery safety, and reduces manufacturers' incentives to innovate."
+      },
+      "sample_answer": "Although Noah raises understandable concerns about battery safety and engineering trade-offs, I strongly support Zainab's position in favor of comprehensive right-to-repair laws. Electronic waste is one of the fastest-growing environmental hazards worldwide, and millions of perfectly functional laptops and phones are discarded prematurely simply because a thirty-dollar battery or charging port is glued shut. Empowering local repair technicians with official manuals and standardized replacement parts fosters competitive pricing, creates skilled neighborhood jobs, and lowers barriers for lower-income students who rely on refurbished hardware. Moreover, safety concerns are overstated: independent mechanics have successfully serviced complex automobiles for decades using regulated OEM parts and clear repair specifications. Requiring modular design and accessible diagnostics will push manufacturers to compete on durability and genuine innovation rather than planned obsolescence."
+    },
+    {
+      "id": "acad_010",
+      "domain": "education",
+      "course": "Curriculum Design & Assessment",
+      "professor_question": "Several universities are experimenting with replacing traditional A-to-F letter grades with pass/fail evaluations or competency-based portfolios in undergraduate courses. Do you think shifting away from letter grades improves student learning, or are traditional grades necessary? Explain your view.",
+      "student_a": {
+        "name": "Jin",
+        "stance": "Removing granular letter grades reduces destructive GPA anxiety and encourages students to take intellectually challenging courses outside their comfort zones."
+      },
+      "student_b": {
+        "name": "Rachel",
+        "stance": "Letter grades provide clear, objective benchmarks that motivate consistent effort and help graduate schools and employers fairly compare candidates."
+      },
+      "sample_answer": "While Jin accurately notes that excessive GPA obsession can discourage academic risk-taking, I align with Rachel in believing that traditional letter grades remain necessary for rigorous higher education. Pass/fail systems often create an unintended incentive toward minimal effort, where busy students allocate just enough energy to clear the passing threshold rather than striving for mastery. Furthermore, detailed grading offers indispensable diagnostic feedback: receiving a B-minus versus an A signals exactly how thoroughly a student grasped quantitative methods or analytical writing. From an equity standpoint, eliminating letter grades actually harms first-generation students, because graduate admissions committees and technical employers would fall back on subjective prestige signals—such as university brand names or unpaid internship networks—when GPA distinctions disappear. Retaining letter grades alongside a limited pass/fail allowance for exploratory electives strikes a far healthier balance."
+    },
+    {
+      "id": "acad_011",
+      "domain": "education",
+      "course": "Higher Education & Civic Engagement",
+      "professor_question": "Some educators propose requiring high school graduates to complete a structured gap year—such as community service, paid work, or environmental conservation—before enrolling in university. Should colleges or governments mandate a pre-university gap year, or leave the timing of enrollment up to students?",
+      "student_a": {
+        "name": "Omar",
+        "stance": "A structured gap year builds emotional maturity, clarifies career goals, and prevents burned-out teenagers from wasting tuition on mismatched majors."
+      },
+      "student_b": {
+        "name": "Claire",
+        "stance": "Mandating a gap year delays workforce entry, disrupts academic momentum in subjects like mathematics, and places unfair financial burdens on lower-income families."
+      },
+      "sample_answer": "Although Omar rightly observes that real-world experience helps many adolescents mature before college, I agree with Claire that a gap year should remain optional rather than mandatory. Academic continuity matters deeply in cumulative fields like engineering, foreign languages, and laboratory sciences, where a twelve-month break can erode foundational problem-solving habits. More importantly, a blanket mandate ignores stark socioeconomic realities: affluent students often spend gap years traveling or taking unpaid internships, whereas working-class students must immediately support their households or risk losing momentum toward a degree that boosts lifetime earnings. Instead of compelling every graduate to pause their education, governments and universities should offer funded service fellowships—similar to AmeriCorps or paid apprenticeships—for students who genuinely want a bridge year, while keeping direct university entry open to everyone."
+    },
+    {
+      "id": "acad_012",
+      "domain": "education",
+      "course": "Educational Measurement & Equity",
+      "professor_question": "In recent years, many selective colleges dropped standardized entrance exams like the SAT and ACT, though several institutions have recently reinstated them. Should universities require standardized test scores in admissions, or maintain permanent test-optional policies? Support your answer.",
+      "student_a": {
+        "name": "Ananya",
+        "stance": "Standardized tests disproportionately reflect family wealth and expensive private tutoring, so test-optional policies create fairer access for talented students from under-resourced schools."
+      },
+      "student_b": {
+        "name": "Ethan",
+        "stance": "Because high school grading standards vary wildly due to grade inflation, standardized tests give admissions officers a consistent yardstick to spot high-potential applicants anywhere."
+      },
+      "sample_answer": "While Ananya raises a legitimate concern about unequal access to costly test-prep tutoring, I agree with Ethan that reinstating standardized testing within a contextual review process is more equitable than permanent test-optional policies. Over the past decade, widespread grade inflation has made high school GPAs less reliable, leaving admissions officers dependent on subjective components like polished essays, alumni recommendations, and prestigious extracurriculars—factors even more heavily skewed toward wealthy families. When evaluated alongside a student's local school environment, a strong standardized test score allows a low-income applicant from an overlooked rural or urban high school to demonstrate college readiness objectively. Rather than discarding exams altogether, universities should expand free official prep platforms, waive all testing fees, and interpret scores relative to each applicant's neighborhood opportunities."
+    },
+    {
+      "id": "acad_013",
+      "domain": "education",
+      "course": "Secondary Curriculum & Future Skills",
+      "professor_question": "As digital industries expand, several school districts are considering making computer programming and data literacy mandatory high school graduation requirements, potentially reducing elective slots in arts or humanities. Should coding and data science be required for all high school students?",
+      "student_a": {
+        "name": "Sofia",
+        "stance": "Every modern citizen needs foundational computational thinking and data literacy to evaluate statistics, understand automated systems, and compete in virtually any career."
+      },
+      "student_b": {
+        "name": "Henrik",
+        "stance": "Forcing coding on all teenagers crowds out music, literature, and civics, even though most students will use user-friendly software rather than write code professionally."
+      },
+      "sample_answer": "While Henrik rightly cautions against sidelining the arts and humanities, I share Sofia's view that foundational data literacy and computational thinking should be required in high school. Requiring a one-semester or integrated course does not mean turning every teenager into a software engineer; rather, it equips young citizens to recognize misleading charts, understand algorithmic recommendations, and automate routine tasks across nursing, journalism, or small business management. Just as mandatory biology teaches students how the human body works without expecting everyone to become a surgeon, basic coding demystifies the digital infrastructure governing modern society. To avoid squeezing out music or history, schools can weave data analysis directly into existing math, economics, and science labs, ensuring students gain modern analytical fluency alongside rich humanistic education."
+    },
+    {
+      "id": "acad_014",
+      "domain": "education",
+      "course": "University Pedagogy & Learning Technologies",
+      "professor_question": "Following widespread adoption of lecture-capture software, some professors upload full video recordings of every class online, while others refuse to record lectures to preserve live classroom attendance. Should universities require all lectures to be recorded and shared with enrolled students?",
+      "student_a": {
+        "name": "Yuna",
+        "stance": "Recorded lectures make higher education far more accessible for students with disabilities, part-time jobs, illnesses, or non-native language barriers who benefit from rewatching complex explanations."
+      },
+      "student_b": {
+        "name": "Gabriel",
+        "stance": "Posting recordings encourages procrastination and leaves lecture halls half-empty, weakening spontaneous class discussions and peer accountability."
+      },
+      "sample_answer": "Although Gabriel highlights a real drop in attendance when lectures are posted unconditionally, I side with Yuna in supporting mandatory lecture recording across university courses. In-person learning should retain students because of active seminars, live Q&A, and collaborative problem-solving—not because missing a single bus or catching the flu permanently forfeits an explanation of difficult material. For working students, caregivers, and non-native English speakers, the ability to pause, turn on captions, and revisit dense mathematical derivations dramatically improves comprehension and lowers failure rates. Moreover, professors can easily address Gabriel's concern without withholding recordings by incorporating unrecorded small-group debates, graded lab workshops, or brief in-class quizzes that reward live participation. Universal lecture capture treats accessibility as a baseline standard rather than a special exception."
+    },
+    {
+      "id": "acad_015",
+      "domain": "education",
+      "course": "Economics of Higher Education",
+      "professor_question": "Rising university tuition has left millions of graduates burdened by long-term debt. Some policymakers advocate eliminating tuition at all public universities using general tax revenue, whereas others favor keeping moderate tuition paired with income-contingent loans. Which funding model is fairer and more sustainable?",
+      "student_a": {
+        "name": "Kwame",
+        "stance": "Tuition-free public higher education treats college as a public good like high school, ensuring talented students never avoid degrees out of fear of debt."
+      },
+      "student_b": {
+        "name": "Olivia",
+        "stance": "Universal free tuition is regressive because taxpayers without degrees subsidize future high earners; targeted grants and income-based repayment protect low-income students more efficiently."
+      },
+      "sample_answer": "While Kwame's vision of debt-free education is appealing, I agree with Olivia that targeted grants combined with income-contingent loans offer a fairer and more fiscally sustainable model. Because university graduates generally earn significantly more over their lifetimes than non-graduates, universal zero-tuition policies effectively transfer public tax dollars—paid partly by blue-collar workers—toward affluent families whose children are already disproportionately likely to attend four-year universities. In contrast, charging progressive tuition while guaranteeing full grants for low-income students and capping loan repayments as a small percentage of post-graduation income removes financial risk without starving public budgets. Countries like Australia demonstrate that income-contingent systems protect struggling graduates during low-earning years while preserving funds for vocational training, community colleges, and K-12 schools."
+    },
+    {
+      "id": "acad_016",
+      "domain": "education",
+      "course": "Academic Advising & Workforce Trends",
+      "professor_question": "Many colleges now encourage undergraduates to pursue interdisciplinary degrees combining fields like computer science, ethics, and economics rather than traditional single-discipline majors. Should undergraduate education prioritize broad interdisciplinary training or deep specialization in one field? Explain your position.",
+      "student_a": {
+        "name": "Beatriz",
+        "stance": "Real-world problems like climate change and AI regulation span multiple disciplines, so interdisciplinary graduates adapt faster and communicate better across specialized teams."
+      },
+      "student_b": {
+        "name": "Daniel",
+        "stance": "Spreading coursework across three fields leaves students with surface-level knowledge, making them less prepared for technical roles or rigorous graduate research."
+      },
+      "sample_answer": "Although Daniel makes a valid point that superficial breadth can leave graduates lacking rigorous technical skills, I support Beatriz's argument that structured interdisciplinary education best prepares undergraduates for modern careers. Today's most consequential challenges rarely fit neatly inside single academic silos: designing an effective healthcare algorithm requires statistical rigor alongside medical ethics and sociology, just as sustainable architecture merges materials science with urban economics. Moreover, because specialized technical tools evolve rapidly within five years of graduation, students who master foundational methods in one core area while learning to translate across neighboring fields remain far more resilient when industries shift. Universities can prevent shallow coursework by pairing a rigorous primary methodological core—such as statistics or economics—with an applied secondary domain, producing T-shaped thinkers rather than ungrounded generalists."
+    },
+    {
+      "id": "acad_017",
+      "domain": "environment_urban",
+      "course": "Urban Economics & Transportation",
+      "professor_question": "Major cities like London, Stockholm, and New York have introduced congestion pricing—charging drivers a daily fee to enter crowded downtown districts during peak hours. Should heavily congested cities adopt congestion pricing tolls, or rely on incentives like suburban park-and-ride hubs instead?",
+      "student_a": {
+        "name": "Ravi",
+        "stance": "Congestion pricing immediately cuts downtown gridlock, speeds up emergency vehicles and surface buses, and generates dedicated revenue for transit upgrades."
+      },
+      "student_b": {
+        "name": "Emma",
+        "stance": "Downtown tolls act as a flat tax on working-class tradespeople and night-shift staff who lack reliable train routes from outer suburbs."
+      },
+      "sample_answer": "While Emma rightly raises equity concerns for workers living in transit-poor outer neighborhoods, I agree with Ravi that congestion pricing is the most effective tool for reclaiming gridlocked city centers. Voluntary incentives like suburban park-and-ride lots rarely entice drivers out of private cars as long as downtown road space remains free and underpriced during rush hour. In Stockholm and London, congestion charges reduced inner-city traffic by roughly twenty percent almost overnight, cutting asthma-triggering particulate pollution and making bus routes dramatically more reliable for low-income commuters who already take transit. To prevent undue hardship on night-shift workers, tradespeople carrying heavy tools, or drivers with disabilities, cities can pair peak-hour tolls with targeted exemptions and low-income rebates while reinvesting toll revenues directly into outer-borough bus rapid transit."
+    },
+    {
+      "id": "acad_018",
+      "domain": "environment_urban",
+      "course": "Urban Ecology & Landscape Design",
+      "professor_question": "To support pollinators and cut maintenance costs, some municipalities are converting manicured city park lawns into wildflower meadows and native wetlands—a practice known as urban rewilding. Should cities convert large portions of public parks into wild habitats, or maintain traditional manicured lawns and sports fields?",
+      "student_a": {
+        "name": "Layla",
+        "stance": "Urban rewilding restores native insect and bird populations, absorbs heavy stormwater to prevent flooding, and eliminates chemical fertilizers and noisy gas mowers."
+      },
+      "student_b": {
+        "name": "Miles",
+        "stance": "Overgrown wild areas can harbor ticks, look neglected to residents, and reduce open grassy space needed for youth sports, picnics, and community gatherings."
+      },
+      "sample_answer": "Although Miles raises practical concerns about recreational space and tick exposure, I align with Layla in supporting strategic urban rewilding across municipal parks. Traditional ornamental lawns—especially unused buffer strips along highways, riverbanks, and park perimeters—consume immense quantities of irrigation water and synthetic pesticides while functioning as ecological deserts. Replacing just half of these underutilized turf areas with deep-rooted native meadows and bioswales creates vital corridors for declining pollinators and dramatically improves urban flood resilience during intense rainstorms. Furthermore, cities can easily address Miles's concerns through intentional 'cues to care,' such as mowing neat borders along walking paths, posting educational signage, and preserving flat central lawns dedicated to soccer and picnics. Smart zoning delivers both thriving biodiversity and welcoming civic gathering spaces."
+    },
+    {
+      "id": "acad_019",
+      "domain": "environment_urban",
+      "course": "Water Resources & Climate Adaptation",
+      "professor_question": "Faced with prolonged droughts, several coastal megacities are debating whether to build large-scale ocean desalination plants or invest primarily in strict water conservation, wastewater recycling, and tiered residential pricing. Which approach should water-scarce coastal cities prioritize?",
+      "student_a": {
+        "name": "Hiroshi",
+        "stance": "Desalination provides a drought-proof freshwater supply independent of unpredictable rainfall, protecting growing cities from catastrophic municipal water shortages."
+      },
+      "student_b": {
+        "name": "Maya",
+        "stance": "Desalination plants consume enormous electricity and dump hypersaline brine into coastal ecosystems, whereas recycled wastewater and leak repairs are far cheaper and greener."
+      },
+      "sample_answer": "While Hiroshi makes a compelling point about securing drought-proof supply buffers, I agree with Maya that coastal cities should prioritize conservation, pipe repair, and advanced wastewater recycling before turning to desalination. In many older metropolitan networks, leaky municipal mains waste up to twenty percent of treated water before it even reaches taps, meaning infrastructure upgrades yield immediate supply at a fraction of desalination's capital cost. Similarly, modern multi-stage membrane filtration—successfully deployed in Singapore—purifies municipal wastewater to drinking standards using roughly half the energy of seawater desalination while discharging zero toxic brine onto fragile marine nurseries. Once conservation, graywater irrigation, and closed-loop recycling are maximized, smaller solar-powered desalination facilities can still serve as an emergency insurance policy rather than a wasteful first resort."
+    },
+    {
+      "id": "acad_020",
+      "domain": "environment_urban",
+      "course": "Sustainable Architecture & Construction Policy",
+      "professor_question": "Buildings account for a substantial share of urban energy use and summer heat-island effects. Should city governments legally mandate solar panels and vegetated green roofs on all new commercial buildings, or encourage voluntary adoption through tax rebates instead?",
+      "student_a": {
+        "name": "Ingrid",
+        "stance": "Strict building codes ensure rapid, uniform climate action across entire districts and protect tenants from high utility bills over a building's fifty-year lifespan."
+      },
+      "student_b": {
+        "name": "Samir",
+        "stance": "Blanket mandates drive up upfront construction costs, discourage developers from building affordable commercial space, and ignore roofs unsuitable for solar or heavy soil."
+      },
+      "sample_answer": "Although Samir raises a valid point about upfront construction expenses and structural constraints on certain sites, I agree with Ingrid that mandatory rooftop standards for new commercial developments are far more effective than voluntary tax rebates. Tax incentives frequently subsidize large developers who were already planning green features, while failing to move the broader real estate market quickly enough to curb urban heat-island temperatures. Integrating solar arrays or cool roofs during initial architectural design adds minimal cost compared to expensive structural retrofits decades later, and those outlays are quickly offset by lower summer cooling demand and on-site electricity generation. To address Samir's concern about unviable rooftops, building codes can include flexible compliance exemptions for shaded lots or allow off-site community solar contributions without weakening the core mandate."
+    },
+    {
+      "id": "acad_021",
+      "domain": "environment_urban",
+      "course": "Environmental Regulation & Waste Management",
+      "professor_question": "To tackle plastic pollution, some jurisdictions ban single-use items like plastic bags, straws, and takeout containers outright, while others prefer deposit-return systems and extended producer responsibility fees. Which policy approach achieves better long-term environmental results?",
+      "student_a": {
+        "name": "Diego",
+        "stance": "Outright bans eliminate unnecessary disposable plastics at the source, forcing businesses to switch immediately to durable reusable alternatives."
+      },
+      "student_b": {
+        "name": "Farah",
+        "stance": "Bans often push consumers toward heavy paper or bioplastic substitutes with higher carbon footprints, whereas deposit-return systems guarantee high-purity recycling loops."
+      },
+      "sample_answer": "While Farah astutely warns that poorly designed bans can trigger regrettable substitutions like thick single-use paper bags, I share Diego's view that targeted bans on non-essential disposables remain essential alongside recycling reforms. Deposit-return schemes work wonderfully for uniform beverage bottles and aluminum cans, routinely achieving collection rates above eighty-five percent in countries like Germany, yet they are logistically unworkable for flimsy shopping bags, plastic stirrers, or polystyrene foam takeout clamshells that fragment into microplastics. Eliminating low-value, unrecyclable items at the point of sale compels restaurants and retailers to normalize reusable containers and bring-your-own habits rather than relying on endless recycling streams. The smartest municipal policy pairs outright bans on unrecyclable packaging with strict deposit-return loops for high-value containers."
+    },
+    {
+      "id": "acad_022",
+      "domain": "environment_urban",
+      "course": "Housing Policy & Metropolitan Growth",
+      "professor_question": "Many growing cities face acute housing shortages and rising rents. Should municipal planners upzone low-rise residential neighborhoods near transit stations to allow high-density apartment towers, or restrict tall development to preserve neighborhood character and local infrastructure?",
+      "student_a": {
+        "name": "Tessa",
+        "stance": "Allowing dense apartment construction near rail stations expands housing supply, stabilizes rents, and enables more residents to live car-free lives."
+      },
+      "student_b": {
+        "name": "Ibrahim",
+        "stance": "Sudden high-rise rezoning overwhelms neighborhood schools, sewers, and street parking while eroding historic architectural character and displacing longtime small businesses."
+      },
+      "sample_answer": "Although Ibrahim highlights legitimate pressures on aging water pipes and neighborhood character, I strongly agree with Tessa that upzoning near major transit corridors is indispensable for affordable, sustainable cities. Blocking apartment construction inside well-connected urban neighborhoods does not stop population growth; instead, it pushes working families into distant suburban sprawl, forcing hours of highway commuting and destroying surrounding farmland. High-density transit-oriented housing also lowers per-capita infrastructure costs, because extending sewers, fiber internet, and frequent trains to compact apartment blocks is far cheaper per household than servicing sprawling single-family subdivisions. Cities can ease Ibrahim's concerns by phasing in 'missing middle' four-to-six-story buildings with ground-floor local retail and collecting developer impact fees to expand neighborhood classrooms and parks simultaneously."
+    },
+    {
+      "id": "acad_023",
+      "domain": "business_work",
+      "course": "Labor Economics & Organizational Strategy",
+      "professor_question": "Following high-profile corporate trials, several companies have adopted a four-day workweek with no reduction in employee pay, while others prefer keeping a five-day week with flexible daily hours. Which schedule model offers greater long-term value for both employers and workers?",
+      "student_a": {
+        "name": "Wei",
+        "stance": "A compressed four-day workweek slashes burnout, eliminates pointless status meetings, and boosts recruitment and retention without sacrificing weekly output."
+      },
+      "student_b": {
+        "name": "Julia",
+        "stance": "Compressing five days of workload into four intensifies daily stress and leaves client-facing teams, healthcare clinics, and global operations understaffed on Fridays."
+      },
+      "sample_answer": "While Julia makes a practical point about client-facing industries requiring five-day coverage, I agree with Wei that the four-day workweek with full pay delivers superior value across most knowledge and service organizations. Large-scale trials in the United Kingdom demonstrated that companies adopting a four-day model maintained or increased revenue while slashing employee turnover and sick days by more than half. Crucially, the extra day off forces managers to audit unnecessary meetings and fragmented workflows, reclaiming hours previously lost to performative busyness. Furthermore, Julia's coverage concern is easily solved without abandoning the model: hospitals, customer support centers, and logistics firms can stagger teams across Monday-through-Thursday and Tuesday-through-Friday shifts so customers receive seamless five-day service while employees still enjoy restorative three-day weekends."
+    },
+    {
+      "id": "acad_024",
+      "domain": "business_work",
+      "course": "Compensation & People Analytics",
+      "professor_question": "To close gender and racial pay gaps, several regions now require employers to publish explicit salary ranges on job listings and share internal compensation bands with staff. Does full pay transparency strengthen workplace fairness, or does it create new organizational problems?",
+      "student_a": {
+        "name": "Arjun",
+        "stance": "Salary transparency empowers underpaid workers, prevents discriminatory pay gaps from compounding over careers, and saves recruiters and candidates wasted interview time."
+      },
+      "student_b": {
+        "name": "Natalie",
+        "stance": "Rigid public pay bands restrict managers from rewarding exceptional individual performers and spark resentment when employees misunderstand differences in experience or specialization."
+      },
+      "sample_answer": "Although Natalie warns that visible pay differences can spark friction if poorly explained, I firmly agree with Arjun that mandatory salary transparency is essential for workplace equity and operational efficiency. Pay secrecy historically benefits institutions at the expense of conscientious workers—particularly women and first-generation professionals—who may hesitate to negotiate aggressively or lack informal insider benchmarks. Publishing clear salary bands alongside objective promotion criteria eliminates arbitrary disparities before they compound across decades of retirement savings and raises. Moreover, transparent ranges immediately streamline recruiting by preventing mismatches between candidate expectations and company budgets after four rounds of interviews. Rather than preventing high performers from earning rewards, clear compensation frameworks simply compel managers to justify bonuses and raises with measurable impact instead of opaque favoritism."
+    },
+    {
+      "id": "acad_025",
+      "domain": "business_work",
+      "course": "Employment Law & Platform Economy",
+      "professor_question": "Ride-hailing, food delivery, and freelance digital platforms rely heavily on workers classified as independent contractors rather than traditional employees. Should governments require major gig platforms to reclassify regular workers as full employees, or create a middle-ground contractor category with portable benefits?",
+      "student_a": {
+        "name": "Camila",
+        "stance": "Reclassifying gig workers as employees guarantees minimum wage protections, paid sick leave, workers' compensation, and unemployment insurance that full-time platform drivers desperately need."
+      },
+      "student_b": {
+        "name": "Victor",
+        "stance": "Traditional employee classification would force platforms to impose rigid shifts and cap driver numbers, stripping away the flexible scheduling that part-time workers value."
+      },
+      "sample_answer": "While Camila rightly highlights the severe vulnerability of full-time couriers lacking sick leave or injury coverage, I share Victor's view that a middle-ground framework with portable benefits serves gig workers better than rigid employee reclassification. Traditional employment models assume fixed shifts and single-employer exclusivity, yet surveys consistently show that a majority of gig workers use platforms part-time alongside university classes, caregiving, or small businesses, logging in across multiple apps simultaneously. Creating a third legal tier requiring platforms to contribute pro-rata funds—based on active engaged hours—into portable healthcare, retirement, and accident accounts protects full-time earners without destroying flexible access for casual workers. This balanced model prevents platforms from dodging social safety nets while preserving the autonomy that attracts workers to digital marketplaces."
+    },
+    {
+      "id": "acad_026",
+      "domain": "business_work",
+      "course": "Corporate Governance & Sustainability",
+      "professor_question": "Business leaders disagree over whether corporations exist primarily to maximize financial returns for shareholders or to balance shareholder profits with broader environmental, social, and community stakeholder interests. Which corporate governance philosophy leads to healthier long-term outcomes?",
+      "student_a": {
+        "name": "Sora",
+        "stance": "Narrowly chasing quarterly shareholder profits encourages short-term cost cutting, environmental degradation, and worker mistreatment that eventually damage brand trust and stability."
+      },
+      "student_b": {
+        "name": "Benjamin",
+        "stance": "Asking unelected executives to juggle vague social goals dilutes accountability, letting failing CEOs excuse weak financial performance under the banner of corporate responsibility."
+      },
+      "sample_answer": "Although Benjamin raises an astute warning about vague accountability and executive greenwashing, I agree with Sora that multi-stakeholder governance produces stronger long-term value than narrow quarterly profit maximization. A firm that depresses supplier wages, underinvests in worker safety, or ignores climate risks in its supply chain is not generating genuine wealth; it is merely shifting hidden liabilities onto local communities and future balance sheets. Companies like Patagonia or Costco demonstrate that investing generously in employee retention and durable environmental practices builds fierce customer loyalty and resilient supply chains that outperform short-term competitors over decades. To avoid Benjamin's concern about unmeasurable goals, corporate boards should tie executive compensation to audited, concrete metrics—such as workplace injury reductions and verified carbon intensity—alongside sustained multi-year profitability."
+    },
+    {
+      "id": "acad_027",
+      "domain": "business_work",
+      "course": "Human Resource Management",
+      "professor_question": "Many technology and consulting firms are abolishing formal annual performance reviews in favor of frequent, informal check-ins and continuous peer feedback. Does replacing annual evaluations with continuous feedback improve employee performance and morale, or are structured yearly reviews still essential?",
+      "student_a": {
+        "name": "Leila",
+        "stance": "Continuous coaching fixes small problems in real time instead of ambushing employees months later with forgotten mistakes during a high-stakes annual review."
+      },
+      "student_b": {
+        "name": "Samuel",
+        "stance": "Without standardized annual evaluations, pay raises and promotions become informal and political, while constant peer feedback creates exhausting workplace surveillance."
+      },
+      "sample_answer": "While Leila rightly criticizes traditional year-end evaluations that feel punitive and outdated, I agree with Samuel that structured annual reviews remain indispensable—provided they are paired with regular coaching throughout the year. Eliminating formal annual assessments entirely often removes crucial written documentation, leaving promotions and bonuses vulnerable to recency bias and personal rapport with managers rather than sustained year-round contributions. Furthermore, nonstop peer ratings can foster cautious, polite conformity where colleagues avoid honest collaboration for fear of hurting their scores. The ideal framework separates developmental coaching from administrative grading: managers should hold brief biweekly check-ins focused strictly on removing obstacles and building skills, while preserving one transparent annual calibration review backed by clear, documented deliverables to govern pay and advancement fairly."
+    },
+    {
+      "id": "acad_028",
+      "domain": "business_work",
+      "course": "Workplace Culture & Well-Being",
+      "professor_question": "Some progressive companies advertise 'unlimited paid time off (PTO)' policies, while others enforce mandatory minimum vacation days—or even company-wide shutdown weeks—to prevent burnout. Which vacation policy genuinely promotes employee rest and productivity?",
+      "student_a": {
+        "name": "Minjun",
+        "stance": "Unlimited PTO treats employees like responsible adults, allowing them to take family trips or mental health days whenever needed without counting accrued hours."
+      },
+      "student_b": {
+        "name": "Audrey",
+        "stance": "Unlimited PTO often backfires because workers fear looking uncommitted and actually take fewer days off than peers under guaranteed minimum vacation policies."
+      },
+      "sample_answer": "Although Minjun notes the appealing flexibility of unlimited vacation policies in theory, I strongly agree with Audrey that mandatory minimum time off—especially paired with synchronized company shutdowns—is far better for real worker recovery. Multiple workplace studies reveal that employees under unlimited PTO routinely take two to four fewer days per year because unspoken cultural norms make taking three weeks feel risky, particularly for junior staff or minority employees. Moreover, when one worker takes vacation while colleagues keep firing off emails and scheduling meetings, the vacationer often returns to an overwhelming backlog that erases any stress reduction. Enforcing a guaranteed three-to-four-week minimum alongside one or two company-wide rest weeks eliminates guilt, normalizes genuine unplugging across every management tier, and builds a healthier, more sustainable pace of work."
+    },
+    {
+      "id": "acad_029",
+      "domain": "health_psychology",
+      "course": "Clinical Psychology & Digital Health",
+      "professor_question": "With long waiting lists for licensed therapists, healthcare systems are increasingly offering smartphone mental health apps and AI-guided cognitive behavioral therapy tools as first-line support. Should public health programs invest heavily in digital mental health tools, or concentrate funding on expanding human clinical staffing?",
+      "student_a": {
+        "name": "Fatima",
+        "stance": "Evidence-based digital apps offer immediate, private, zero-wait-list support for mild anxiety and sleep issues, freeing overwhelmed human therapists for severe crises."
+      },
+      "student_b": {
+        "name": "Leo",
+        "stance": "Automated chatbots lack genuine empathy and clinical judgment, risking misdiagnoses and giving governments an excuse to underfund real community therapists."
+      },
+      "sample_answer": "While Leo raises an important warning against using chatbots as cheap substitutes for licensed clinicians, I agree with Fatima that validated digital tools should receive meaningful public investment as part of a stepped-care model. In many regions, young adults experiencing early panic symptoms or insomnia wait four to six months to see a specialist, during which manageable stress can escalate into severe depression. Clinically audited cognitive-behavioral apps—such as structured sleep trackers and guided mood journals—deliver immediate, stigma-free coping strategies at negligible marginal cost, especially in rural towns with zero local psychologists. Crucially, these platforms must operate with strict medical privacy protections and clear escalation triggers that connect high-risk users directly to human counselors. Investing in tiered digital triage strengthens access without abandoning investment in human clinical training."
+    },
+    {
+      "id": "acad_030",
+      "domain": "health_psychology",
+      "course": "Public Health Policy & Nutrition",
+      "professor_question": "To combat rising rates of obesity and diabetes, several countries have enacted excise taxes on sugary beverages, whereas others rely on prominent front-of-package warning labels and school nutrition campaigns. Which strategy is more effective and ethical for reducing diet-related illness?",
+      "student_a": {
+        "name": "Caleb",
+        "stance": "Sugary drink taxes create an immediate price signal that steers shoppers toward water and pushes manufacturers to quietly reformulate recipes with less sugar."
+      },
+      "student_b": {
+        "name": "Rina",
+        "stance": "Excise taxes disproportionately burden low-income households who spend a larger share of income on groceries, whereas clear warning labels empower informed choice without financial penalties."
+      },
+      "sample_answer": "Although Rina makes a thoughtful point about the regressive financial impact of consumption taxes, I align with Caleb in viewing sugary beverage taxes as a uniquely potent public health intervention—especially when revenues are reinvested equitably. Front-of-package labels help health-conscious shoppers compare products, yet voluntary awareness campaigns rarely overcome multi-billion-dollar soda marketing aimed at adolescents. In contrast, real-world evaluations in Mexico and the United Kingdom show that modest excise taxes prompted beverage corporations to cut added sugar across entire product lines overnight to avoid tax brackets, benefiting every consumer passively regardless of reading habits. Furthermore, governments can neutralize Rina's equity concern by channeling soda tax revenues directly into subsidies for fresh produce, clean drinking fountains in low-income schools, and neighborhood recreation centers."
+    },
+    {
+      "id": "acad_031",
+      "domain": "health_psychology",
+      "course": "Developmental Psychology & Education",
+      "professor_question": "Concerned about declining attention spans and cyberbullying, numerous school districts have banned personal smartphones from bell to bell throughout the entire school day. Should high schools enforce strict all-day smartphone bans, or allow supervised phone use so students learn digital self-regulation?",
+      "student_a": {
+        "name": "Nadine",
+        "stance": "Locking phones away all day restores face-to-face lunchtime conversation, reduces social anxiety, and removes constant algorithmic distractions from classrooms."
+      },
+      "student_b": {
+        "name": "Tomas",
+        "stance": "Total bans merely postpone the problem; teenagers need guided practice managing notifications responsibly during breaks so they don't struggle in college or workplaces."
+      },
+      "sample_answer": "While Tomas makes a reasonable argument about practicing digital self-control, I strongly agree with Nadine that bell-to-bell smartphone bans are essential for healthy adolescent development and academic focus. Expecting fourteen-year-olds to resist social media platforms engineered by teams of behavioral psychologists to hijack human dopamine loops places an unrealistic burden on developing prefrontal cortices. Even having a silenced phone sitting inside a pocket measurably drains working memory during problem-solving tasks. Moreover, schools that implemented lockable phone pouches report sharper drops in hallway filming, lunchtime cyberbullying, and classroom disruptions within weeks, while students rediscover spontaneous in-person friendships. Teenagers have ample hours after school and on weekends to practice digital habits with family guidance; keeping the six-hour school day phone-free creates an irreplaceable sanctuary for deep concentration and real social connection."
+    },
+    {
+      "id": "acad_032",
+      "domain": "health_psychology",
+      "course": "Bioethics & Occupational Health",
+      "professor_question": "Many large employers now offer discounted health insurance or cash bonuses to workers who wear fitness trackers and share step counts or sleep metrics with corporate wellness portals. Should workplace wellness programs integrate wearable biometric data, or should personal health metrics remain strictly off-limits to employers?",
+      "student_a": {
+        "name": "Kofi",
+        "stance": "Wearable wellness incentives motivate sedentary office workers to walk more, catch irregular heart rhythms early, and lower collective healthcare premiums."
+      },
+      "student_b": {
+        "name": "Klara",
+        "stance": "Employer-linked health tracking blurs the boundary between work and private life, penalizes employees with chronic illnesses, and risks subtle discrimination in promotions."
+      },
+      "sample_answer": "Although Kofi highlights genuine preventive benefits from tracking daily activity, I agree with Klara that wearable biometric data should remain strictly separated from employers and workplace insurance pricing. Once financial penalties or premium discounts are tied to step counts and sleep scores, participation ceases to be truly voluntary—workers experiencing caregiving exhaustion, shift fatigue, or chronic mobility conditions effectively pay higher healthcare costs for circumstances beyond their control. Equally troubling, aggregate corporate wellness dashboards can quietly erode medical privacy when small teams make re-identifying individual employees trivial, potentially biasing managers during stressful restructuring or promotion cycles. Employers who genuinely wish to foster physical health should invest in ergonomic workstations, subsidized gym memberships, and reasonable working hours without ever collecting employees' biometric telemetry."
+    },
+    {
+      "id": "acad_033",
+      "domain": "health_psychology",
+      "course": "Circadian Neuroscience & Public Policy",
+      "professor_question": "Sleep researchers consistently show that biological shifts during puberty make teenagers naturally fall asleep and wake later than adults, yet many high schools still begin classes around 7:30 AM. Should school districts delay high school start times to at least 8:30 AM, despite bus routing and after-school scheduling challenges?",
+      "student_a": {
+        "name": "Miriam",
+        "stance": "Later start times align with adolescent circadian biology, yielding measurable gains in attendance, emotional stability, test scores, and reductions in teen car crashes."
+      },
+      "student_b": {
+        "name": "Adrian",
+        "stance": "Shifting high school schedules disrupts elementary bus tiers, cuts into afternoon sports practices and part-time teen jobs, and complicates childcare for working parents."
+      },
+      "sample_answer": "While Adrian accurately outlines the logistical headaches of reconfiguring municipal bus fleets and athletic schedules, I align with Miriam in supporting mandatory later start times for high schools. Chronic sleep deprivation among teenagers is a documented public health crisis rather than a matter of poor bedtime discipline; biological melatonin release shifts roughly two hours later during adolescence, meaning a 7:30 AM first period forces students to take calculus exams at what feels like 5:30 AM to adults. Districts across California and Seattle that moved high school bells past 8:30 AM observed notable declines in tardiness, depressive symptoms, and morning traffic accidents involving drowsy student drivers. Rather than sacrificing teenage health for bus convenience, communities can flip elementary and high school bus tiers—since younger children naturally wake earlier—and add stadium lighting for late-afternoon athletics."
+    },
+    {
+      "id": "acad_034",
+      "domain": "health_psychology",
+      "course": "Health Economics & Preventive Medicine",
+      "professor_question": "Public health budgets are finite, forcing governments to choose between expanding acute hospital infrastructure—such as emergency rooms and surgical centers—and funding community-level preventive programs like neighborhood parks, smoking cessation, and early screenings. Where should health ministries direct new marginal funding?",
+      "student_a": {
+        "name": "Seojin",
+        "stance": "Every dollar invested in preventive screenings, clean parks, and hypertension outreach saves multiples in future emergency hospitalizations and extends healthy lifespans."
+      },
+      "student_b": {
+        "name": "Patrick",
+        "stance": "Preventive campaigns take decades to show payoff, whereas underfunded emergency rooms and surgical backlogs leave acutely ill patients suffering today."
+      },
+      "sample_answer": "Although Patrick raises a compelling point about urgent emergency room backlogs, I agree with Seojin that prioritizing preventive community health offers the only sustainable solution to rising medical costs. Treating advanced heart disease, diabetic kidney failure, and late-stage cancers inside intensive care units consumes extraordinary resources while delivering far worse quality of life than catching blood pressure or pre-diabetes ten years earlier. Moreover, Patrick's concern about delayed payoffs overlooks fast-acting preventive measures: subsidizing routine blood-pressure medication, mobile cancer screenings, and community vaccination drives lowers emergency admissions within just two to three years, directly relieving overcrowded hospital wards. Continuing to build more acute beds without addressing upstream chronic disease is like mopping an overflowing floor without turning off the faucet."
+    },
+    {
+      "id": "acad_035",
+      "domain": "society_media",
+      "course": "Internet Governance & Child Protection",
+      "professor_question": "To shield minors from harmful content and addictive feeds, several legislatures have proposed strict age-verification laws requiring all social media users to upload government IDs or biometric scans before creating accounts. Should governments mandate universal age verification on social platforms, or focus on device-level parental controls instead?",
+      "student_a": {
+        "name": "Amara",
+        "stance": "Strict platform-level age verification holds tech firms legally accountable and stops teenagers from bypassing weak self-reported birthdates in seconds."
+      },
+      "student_b": {
+        "name": "Felix",
+        "stance": "Forcing millions of adults to hand sensitive IDs or facial scans to websites creates massive privacy and data-breach hazards while silencing anonymous speech."
+      },
+      "sample_answer": "While Amara rightly notes that current 'click-if-you-are-13' checkboxes are effortlessly bypassed by children, I agree with Felix that mandating government ID or biometric uploads across social platforms creates unacceptable privacy and free-speech risks. Centralizing identity documents across dozens of private websites turns online platforms into irresistible honeypots for identity thieves and puts vulnerable users—such as political dissidents or domestic abuse survivors—at severe risk if anonymity disappears. Furthermore, determined teenagers quickly migrate to unregulated encrypted forums or foreign apps via virtual private networks, undermining the law's protective goal. A far safer alternative is enforcing privacy-preserving age checks at the operating-system or app-store level, paired with strict bans on algorithmic profiling and targeted advertising for minors' accounts, protecting young users without dismantling adult online privacy."
+    },
+    {
+      "id": "acad_036",
+      "domain": "society_media",
+      "course": "Media Law & Digital Democracy",
+      "professor_question": "Social media recommendation algorithms often boost outrageous or false posts because sensational content maximizes user engagement. Should lawmakers strip platforms of legal immunity when their algorithms actively amplify harmful misinformation, or rely on independent fact-checking labels to preserve free expression?",
+      "student_a": {
+        "name": "Lucia",
+        "stance": "Holding platforms liable for algorithmic amplification forces companies to redesign toxic engagement feeds rather than profiting from viral conspiracy theories."
+      },
+      "student_b": {
+        "name": "Hassan",
+        "stance": "Threatening platforms with lawsuits over user posts will trigger aggressive automated censorship of legitimate political debate and minority viewpoints."
+      },
+      "sample_answer": "Although Hassan raises a genuine concern that legal liability could push cautious tech firms toward over-censoring controversial speech, I align with Lucia in distinguishing passive user hosting from active algorithmic amplification. Protecting platforms when users speak freely does not mean shielding corporations when their proprietary ranking software deliberately promotes unverified medical hoaxes or election lies into millions of strangers' feeds to sell advertisements. There is a clear legal difference between refusing to delete a post and actively pushing it onto every user's home screen. Rather than turning corporations into arbiters of truth, targeted liability rules can require platforms to offer chronological feeds by default, impose friction on mass forwarding of unverified links, and undergo independent algorithmic risk audits—curbing profit-driven outrage without silencing ordinary citizens' speech."
+    },
+    {
+      "id": "acad_037",
+      "domain": "society_media",
+      "course": "Journalism & Civic Institutions",
+      "professor_question": "As digital advertising shifted to large tech platforms, thousands of local newspapers have closed, leaving entire towns without dedicated reporters covering city councils and school boards. Should governments provide direct public funding to sustain local investigative journalism, or rely solely on reader subscriptions and philanthropic nonprofits?",
+      "student_a": {
+        "name": "Ren",
+        "stance": "Robust local reporting deters municipal corruption and boosts voter turnout, making public subsidies as essential to democracy as public libraries."
+      },
+      "student_b": {
+        "name": "Isabelle",
+        "stance": "Newsrooms funded by government budgets face subtle political pressure to soften critical investigations into the very officials approving their grants."
+      },
+      "sample_answer": "While Isabelle highlights a critical risk regarding editorial independence from state officials, I agree with Ren that structured public funding is urgently needed to rescue collapsing local news ecosystems. Purely market-based subscriptions and philanthropy tend to cluster around wealthy metropolitan areas, leaving rural counties and working-class suburbs as 'news deserts' where municipal bond deals and pollution violations go entirely unreported. Fortunately, democratic countries like Norway and the United Kingdom have shown that public journalism subsidies do not require government control over newsrooms. By distributing funds through arm's-length civic voucher programs—where residents allocate small annual tax credits directly to accredited local outlets—or funding independent reporting fellowships, governments can sustain accountability journalism while ensuring politicians never choose which reporters get paid."
+    },
+    {
+      "id": "acad_038",
+      "domain": "society_media",
+      "course": "Social Policy & Economic Disruption",
+      "professor_question": "As automation and artificial intelligence reshape manufacturing, retail, and white-collar clerical roles, policymakers debate how best to protect displaced workers. Should governments prioritize an unconditional universal basic income (UBI), or direct funds toward targeted job retraining and wage subsidies?",
+      "student_a": {
+        "name": "Daria",
+        "stance": "Universal basic income gives every citizen a reliable economic floor to cover rent and food without humiliating bureaucracy while they transition between careers or care for family."
+      },
+      "student_b": {
+        "name": "Malik",
+        "stance": "Sending unconditional checks to everyone is astronomically expensive and risks inflation; targeted retraining vouchers and wage insurance help displaced workers rebuild real skills."
+      },
+      "sample_answer": "Although Daria emphasizes the appealing simplicity and dignity of unconditional cash transfers, I agree with Malik that targeted wage insurance and employer-linked retraining programs offer a far more effective response to automation. Funding a meaningful universal basic income across an entire population requires trillions in tax revenue, forcing governments either to slash existing healthcare and education budgets or settle for tiny monthly stipends too small to pay rent. Moreover, empirical studies of traditional classroom retraining show mixed results unless programs are tightly integrated with local employers hiring for concrete regional shortages, such as electrical grid technicians, nursing assistants, and industrial robotics maintenance. Pairing portable training grants with temporary wage insurance—which bridges income gaps when mid-career workers enter new fields—protects families sustainably while strengthening productive labor supply."
+    },
+    {
+      "id": "acad_039",
+      "domain": "society_media",
+      "course": "Digital Journalism & Communication",
+      "professor_question": "Younger audiences increasingly get their daily news from independent short-form video creators on social apps rather than traditional broadcast networks or print newspapers. Does the rise of creator-led short-form news strengthen public civic engagement, or undermine informed democracy?",
+      "student_a": {
+        "name": "Jonah",
+        "stance": "Independent creators break down complex legislation into accessible, relatable language, bringing millions of previously disengaged young voters into civic conversations."
+      },
+      "student_b": {
+        "name": "Aaliyah",
+        "stance": "Sixty-second clips strip away essential nuance, lack formal editorial fact-checking, and incentivize dramatic oversimplification over sober investigative reporting."
+      },
+      "sample_answer": "While Jonah rightly credits independent creators with making dense policy topics feel accessible to younger citizens, I agree with Aaliyah that relying primarily on short-form creator clips erodes the depth required for an informed democracy. Sixty-second vertical videos reward confident emotional certainty rather than patient qualification, leaving viewers feeling informed without understanding historical context, trade-offs, or competing statistical evidence. Equally problematic, solo creators rarely possess the legal backing, source-protection protocols, or multi-month investigative budgets needed to verify leaked documents or challenge powerful institutions—instead, many simply summarize headlines originally uncovered by shrinking traditional newsrooms. Creator journalism works best as an engaging gateway that sparks curiosity and links directly to thorough long-form reporting, not as a replacement for rigorous editorial institutions."
+    },
+    {
+      "id": "acad_040",
+      "domain": "society_media",
+      "course": "Telecommunications & Digital Equity",
+      "professor_question": "Reliable high-speed fiber internet is now essential for remote schooling, telehealth, and small business operations, yet rural and low-income neighborhoods often face slow speeds or high prices. Should municipal governments build and operate broadband networks as public utilities, or subsidize private telecom providers to expand coverage?",
+      "student_a": {
+        "name": "Celeste",
+        "stance": "Municipal fiber networks treat internet access like clean water or electricity, delivering faster speeds and lower monthly bills without prioritizing corporate profit margins."
+      },
+      "student_b": {
+        "name": "Vikram",
+        "stance": "City governments lack the specialized engineering expertise to keep pace with rapid telecom upgrades, risking costly public debt when private competition could serve faster."
+      },
+      "sample_answer": "Although Vikram raises valid concerns about municipal debt and technical upkeep, I share Celeste's perspective that cities—particularly underserved towns neglected by private monopolies—should be empowered to operate public fiber utilities. In many regions, private telecom competition is largely illusory: a single incumbent firm holds a de facto monopoly, charging steep monthly fees while refusing to upgrade aging copper lines in lower-income blocks due to low profit margins. Cities like Chattanooga, Tennessee have proven that municipal fiber networks can operate profitably, slash household internet bills, and attract remote workers and startups to revitalized neighborhoods. Furthermore, local governments do not need to manage every technical detail alone; open-access municipal fiber lets cities own the passive underground cables while allowing multiple private service providers to compete over pricing and customer service."
+    },
+    {
+      "id": "acad_041",
+      "domain": "science_ethics",
+      "course": "Bioethics & Genomic Medicine",
+      "professor_question": "CRISPR gene-editing technology holds immense promise for eliminating devastating inherited disorders like sickle cell disease and Huntington's disease, yet altering human embryos passes permanent changes to future generations. Should the international scientific community maintain a strict ban on heritable human germline editing, or permit tightly regulated clinical trials?",
+      "student_a": {
+        "name": "Freya",
+        "stance": "Strict bans protect humanity from irreversible off-target genetic errors and prevent wealthy families from turning medical tools into commercial genetic enhancement."
+      },
+      "student_b": {
+        "name": "Rafael",
+        "stance": "Prohibiting all germline trials indefinitely denies parents carrying fatal genetic mutations the only chance to have healthy biological children free of lifelong suffering."
+      },
+      "sample_answer": "While Rafael voices deep compassion for families hoping to prevent inherited tragedies, I agree with Freya that maintaining a strict international moratorium on heritable germline editing remains the only responsible scientific stance today. Unlike somatic gene therapies—which edit cells inside an existing patient without affecting offspring—germline modifications alter every cell in a future person and echo permanently across generations, long before scientists fully understand unintended interactions between edited genes and complex diseases. Moreover, safe, proven alternatives such as pre-implantation genetic testing already allow most carrier couples to select healthy embryos during in vitro fertilization without rewriting the human gene pool. Permitting clinical germline editing prematurely risks both irreversible biological harm and a slippery slope toward commercial 'designer' traits, undermining public trust in life-saving somatic gene therapies."
+    },
+    {
+      "id": "acad_042",
+      "domain": "science_ethics",
+      "course": "Science Policy & Innovation Economics",
+      "professor_question": "Government science agencies often debate how to split grant budgets between open-ended basic research—driven purely by curiosity with no guaranteed commercial product—and applied research partnerships designed to solve immediate industrial or medical problems. Should public funding prioritize basic science or applied R&D?",
+      "student_a": {
+        "name": "Yusuke",
+        "stance": "Breakthrough technologies like GPS, mRNA vaccines, and the internet all grew out of basic curiosity-driven science that private companies refused to fund because returns were uncertain."
+      },
+      "student_b": {
+        "name": "Nora",
+        "stance": "With urgent crises like antibiotic resistance and battery storage looming, taxpayers deserve tangible, mission-driven applied research rather than abstract papers sitting unread in journals."
+      },
+      "sample_answer": "Although Nora makes a persuasive case for mission-focused urgency around climate and healthcare challenges, I agree with Yusuke that public research agencies must fiercely protect foundational basic science. Private venture capital and corporate laboratories already excel at funding near-term applied engineering whenever a clear market payoff exists within five years. In contrast, basic research—such as studying obscure bacterial immune defenses in salt marshes, which unexpectedly yielded CRISPR gene editing—cannot survive without patient taxpayer support because its transformative applications are impossible to predict on a grant proposal form. If governments shift too heavily toward short-term commercial targets, they effectively harvest existing scientific knowledge without replanting the seeds for future breakthroughs. Reserving the majority of public grants for foundational inquiry ensures private industry has bold new discoveries to commercialize tomorrow."
+    },
+    {
+      "id": "acad_043",
+      "domain": "science_ethics",
+      "course": "Climate Science & Environmental Ethics",
+      "professor_question": "As global temperatures rise, some climate scientists propose researching solar geoengineering—such as reflecting sunlight using stratospheric aerosols—as a temporary emergency brake, while critics warn it could trigger regional droughts and weaken emissions reductions. Should governments fund controlled solar geoengineering research, or ban outdoor experiments altogether?",
+      "student_a": {
+        "name": "Salma",
+        "stance": "Small-scale, transparent academic research is vital so leaders understand the exact risks and side effects before a desperate nation deploys geoengineering unilaterally."
+      },
+      "student_b": {
+        "name": "Evan",
+        "stance": "Normalizing geoengineering research creates a dangerous 'moral hazard' that gives fossil fuel interests an excuse to delay cutting carbon emissions today."
+      },
+      "sample_answer": "While Evan rightly warns that politicians might misuse cooling technologies as an excuse to stall decarbonization, I side with Salma in supporting strictly governed, small-scale scientific research into solar geoengineering. Ignoring a controversial technology does not eliminate it; because stratospheric aerosol injection is technically inexpensive enough for a single mid-sized country to attempt unilaterally during a catastrophic heatwave, refusing to study its atmospheric consequences leaves the entire world flying blind. Rigorous computer modeling and tightly monitored micro-experiments—governed by international treaties—could reveal whether aerosol reflection would disrupt South Asian monsoons or damage the ozone layer, equipping diplomats with hard evidence to deter reckless deployment. Researching emergency climate safeguards must never substitute for rapid renewable energy transitions, but knowledge remains far safer than deliberate ignorance."
+    },
+    {
+      "id": "acad_044",
+      "domain": "science_ethics",
+      "course": "Scholarly Publishing & Research Integrity",
+      "professor_question": "Historically, academic journals charged universities hefty subscription fees and restricted newly published studies behind paywalls for months, even when taxpayers funded the underlying experiments. Should governments require all publicly funded scientific papers and raw datasets to become free open-access immediately upon publication?",
+      "student_a": {
+        "name": "Thiago",
+        "stance": "Taxpayers already paid for the research, so immediate open access accelerates medical breakthroughs, empowers scientists in developing regions, and improves public fact-checking."
+      },
+      "student_b": {
+        "name": "Iris",
+        "stance": "Eliminating subscription revenue shifts huge publication fees onto individual researchers, disadvantaging early-career scholars and fueling predatory journals that skimp on peer review."
+      },
+      "sample_answer": "Although Iris raises an important critique of how commercial publishers have exploited author-pays open-access fees, I firmly agree with Thiago that publicly funded research must be freely accessible to everyone on day one. Locking taxpayer-financed clinical trials or climate datasets behind forty-dollar paywalls slows down global scientific replication and shuts out physicians, high school teachers, and clinicians in low-income nations. However, solving Iris's concern does not require keeping paywalls; instead, public funding agencies can bypass profit-driven publishers altogether by supporting diamond open-access platforms—such as university-consortium repositories and Diamond Open Access journals—where neither readers nor authors pay fees. When the public covers modest editorial infrastructure directly, science becomes simultaneously free to read, free to publish, and safeguarded by rigorous peer review."
+    },
+    {
+      "id": "acad_045",
+      "domain": "science_ethics",
+      "course": "Marine Ecology & Resource Extraction",
+      "professor_question": "Demand for cobalt, nickel, and copper in electric batteries and wind turbines has spurred interest in deep-sea mining of mineral nodules on the ocean floor. Should international regulators permit commercial deep-sea mining to accelerate green energy supply chains, or enact a precautionary moratorium to protect fragile marine ecosystems?",
+      "student_a": {
+        "name": "Anika",
+        "stance": "Mining polymetallic nodules on barren abyssal plains causes far less human displacement and rainforest deforestation than expanding open-pit mines on land."
+      },
+      "student_b": {
+        "name": "Sander",
+        "stance": "Scientists still understand less than one percent of deep-ocean species, and mining sediment plumes could suffocate slow-growing marine ecosystems and disrupt ocean carbon storage for centuries."
+      },
+      "sample_answer": "While Anika raises a legitimate comparison regarding the destructive ecological footprint of terrestrial open-pit mining, I agree with Sander that international authorities should enforce a strict moratorium on commercial deep-sea mining. Unlike shallow coastal reefs or forests, abyssal ocean ecosystems operate on extraordinarily slow timescales; deep-sea sponges and nodule habitats take millions of years to form, meaning industrial scraping inflicts functionally permanent extinction risks before scientists have even cataloged basic food webs. Moreover, the premise that seabed minerals are indispensable for clean energy is increasingly outdated: rapid breakthroughs in lithium-iron-phosphate and sodium-ion batteries eliminate cobalt and nickel altogether, while closed-loop recycling of retiring batteries will soon supply a substantial share of critical metals. Protecting the planet's largest untouched carbon sink outweighs gambling on redundant seabed extraction."
+    },
+    {
+      "id": "acad_046",
+      "domain": "culture_policy",
+      "course": "Museum Studies & Cultural Heritage Law",
+      "professor_question": "Many prominent Western museums house ancient sculptures, manuscripts, and ceremonial artifacts acquired during colonial eras or disputed excavations. Should major museums permanently repatriate contested artifacts to their countries of origin, or preserve them in international encyclopedic collections?",
+      "student_a": {
+        "name": "Zara",
+        "stance": "Returning looted or coerced heritage restores cultural dignity, honors historical justice, and allows modern nations with state-of-the-art local museums to display their own history."
+      },
+      "student_b": {
+        "name": "Matteo",
+        "stance": "Universal encyclopedic museums allow millions of diverse international visitors to compare human civilizations side by side in well-funded, politically stable conservation facilities."
+      },
+      "sample_answer": "Although Matteo notes the educational appeal of comparing global civilizations under one roof, I strongly align with Zara in supporting the permanent repatriation of contested colonial-era artifacts. Arguments claiming that origin countries lack conservation expertise are outdated and paternalistic; modern facilities from Cairo to Athens and Benin City maintain world-class climate control and restoration teams, while retaining ownership does not prevent international visibility. In fact, once legal title is restored to source communities, national museums can freely negotiate voluntary, reciprocal touring loans with institutions in London, Paris, or New York—achieving Matteo's cross-cultural exposure on fair, respectful terms. Returning sacred or wrongfully taken works acknowledges basic ethical accountability and lets citizens engage directly with their ancestors' craftsmanship at home rather than needing a foreign visa to see it."
+    },
+    {
+      "id": "acad_047",
+      "domain": "culture_policy",
+      "course": "Sociolinguistics & Public Cultural Policy",
+      "professor_question": "In an increasingly globalized world dominated by a few major languages, hundreds of regional and indigenous languages face extinction within a generation. Should national governments dedicate substantial public budgets to subsidizing endangered-language schools and local arts, or let cultural markets determine which traditions survive?",
+      "student_a": {
+        "name": "Jihoon",
+        "stance": "Public funding for bilingual immersion schools and local cultural media preserves irreplaceable ecological knowledge, historical identity, and psychological belonging across generations."
+      },
+      "student_b": {
+        "name": "Clara",
+        "stance": "Subsidizing languages spoken by tiny populations diverts scarce education funds away from universally useful STEM skills and major global languages that boost economic mobility."
+      },
+      "sample_answer": "While Clara raises a pragmatic concern about finite school budgets and economic mobility, I share Jihoon's conviction that public investment in endangered regional languages and arts yields vital social and cognitive returns. Treating language preservation and global competitiveness as mutually exclusive is a false dichotomy: decades of bilingual education research—from Wales to New Zealand—show that children raised in fluent heritage immersion programs perform equally well or better in mathematics and global languages than monolingual peers. Furthermore, once an indigenous language disappears, humanity permanently loses centuries of localized botanical, medicinal, and environmental knowledge embedded in its vocabulary that free-market economics cannot reconstruct later. Modest cultural grants for digital dictionaries, community radio, and dual-language classrooms protect irreplaceable human diversity without sacrificing modern career readiness."
+    },
+    {
+      "id": "acad_048",
+      "domain": "culture_policy",
+      "course": "Arts Administration & Public Finance",
+      "professor_question": "Some countries offer completely free general admission to national museums and heritage monuments, while others charge substantial entry fees—especially to international tourists—to fund conservation and staffing. Should public museums remain free for all visitors, or adopt paid or tiered admission pricing?",
+      "student_a": {
+        "name": "Simone",
+        "stance": "Free admission removes financial barriers for working-class families and students, transforming museums into democratic spaces shared equally by every citizen."
+      },
+      "student_b": {
+        "name": "Theo",
+        "stance": "Charging modest fees—with free days for locals and students—generates reliable revenue for conservation labs and prevents museums from suffering during government budget cuts."
+      },
+      "sample_answer": "Although Simone persuasively defends museums as democratic civic spaces, I agree with Theo that a tiered pricing model—free for domestic residents, students, and seniors, while charging modest tickets to adult international tourists—is both fairer and more resilient. Completely free admission often ends up subsidizing affluent foreign travelers who already spent thousands on airfare and hotels, while leaving cash-strapped museums vulnerable whenever legislative budgets tighten. Collecting reasonable fees from international visitors generates dedicated funds for climate-controlled storage, artifact restoration, and free community outreach workshops in underserved neighborhoods. Meanwhile, maintaining free everyday entry for local residents and school groups preserves Simone's essential goal of cultural equity, ensuring no neighborhood child is ever priced out of viewing national art and history."
+    },
+    {
+      "id": "acad_049",
+      "domain": "culture_policy",
+      "course": "Tourism Economics & Urban Heritage",
+      "professor_question": "Historic cities from Barcelona to Kyoto face surging short-term vacation rentals through home-sharing platforms, which residents blame for soaring rents and hollowed-out neighborhoods. Should municipal governments impose strict caps or bans on short-term tourist rentals, or allow them freely while taxing bookings to fund affordable housing?",
+      "student_a": {
+        "name": "Alejandro",
+        "stance": "Strict caps and residency requirements prevent commercial investors from converting scarce family apartments into unlicensed hotels, preserving vibrant local neighborhoods."
+      },
+      "student_b": {
+        "name": "Keiko",
+        "stance": "Blanket bans hurt middle-class homeowners who rent spare rooms for extra income and eliminate affordable family lodging options that support neighborhood restaurants."
+      },
+      "sample_answer": "While Keiko rightly points out that occasional home-sharing helps ordinary residents pay mortgages and disperses tourist spending beyond hotel districts, I agree with Alejandro that historic cities must impose strict caps on full-time investor-owned vacation rentals. When housing platforms remain unregulated, corporate landlords rapidly buy up residential apartment buildings in walkable neighborhoods because short-term nightly rates easily outbid local teachers, nurses, and service workers. Simply taxing bookings fails to solve the immediate physical shortage of long-term leases when thousands of homes vanish from the rental market overnight. A smart middle path distinguishes genuine residents from commercial operators: cities should ban whole-unit investor rentals in tight housing zones while allowing primary homeowners to rent a spare room or list their own residence for up to sixty days a year."
+    },
+    {
+      "id": "acad_050",
+      "domain": "culture_policy",
+      "course": "Information Science & Civic Infrastructure",
+      "professor_question": "As readers shift toward smartphones and e-books, some city councils question the cost of maintaining physical public library branches, proposing to reallocate budgets toward digital lending licenses and online databases. Should municipalities prioritize digital library access or preserve and expand physical neighborhood library buildings?",
+      "student_a": {
+        "name": "Astrid",
+        "stance": "Physical libraries are among the last non-commercial indoor spaces where anyone—regardless of income—can study safely, access high-speed computers, and join community workshops."
+      },
+      "student_b": {
+        "name": "Rohan",
+        "stance": "Expanding digital e-book collections and remote research subscriptions serves far more commuters and homebound residents per dollar than heating and staffing aging buildings."
+      },
+      "sample_answer": "Although Rohan makes a sensible fiscal argument regarding the reach of digital lending platforms, I align with Astrid in believing cities must fiercely preserve physical public library buildings as essential civic infrastructure. Treating libraries merely as book-distribution warehouses overlooks their irreplaceable social role in modern cities: neighborhood branches offer quiet study desks for students in crowded apartments, job-application assistance for seniors, free toddler literacy circles, and safe cooling centers during extreme summer heatwaves. Moreover, commercial publishers frequently charge public libraries exorbitant, expiring licensing fees for e-books—often three times the retail consumer price—making purely digital collections surprisingly costly over time. Investing in modern multi-purpose branches that pair robust e-book catalogs with welcoming community spaces delivers unmatched social return for every public dollar."
     }
   ],
   "build_a_sentence": [

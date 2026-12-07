@@ -92,6 +92,77 @@ class TestSeedData(unittest.TestCase):
         for section in ("write_an_email", "academic_discussion", "build_a_sentence", "take_an_interview"):
             self.assertIn(section, prompts)
             self.assertGreaterEqual(len(prompts[section]), 3, f"{section} must have at least 3 prompts")
+
+        # Email: exact 50 prompts across 5 balanced domains
+        emails = prompts["write_an_email"]
+        self.assertEqual(len(emails), 50, "write_an_email must have exactly 50 prompts")
+        email_domains = Counter()
+        email_registers = Counter()
+        email_ids = set()
+        expected_email_domains = {
+            "academic",
+            "campus_admin",
+            "campus_life",
+            "workplace_internship",
+            "community_service",
+        }
+        for idx, item in enumerate(emails, 1):
+            expected_id = f"email_{idx:03d}"
+            self.assertEqual(item.get("id"), expected_id)
+            self.assertNotIn(item["id"], email_ids)
+            email_ids.add(item["id"])
+            self.assertIn(item.get("domain"), expected_email_domains)
+            email_domains[item["domain"]] += 1
+            self.assertIn(item.get("register"), {"formal", "semi-formal"})
+            email_registers[item["register"]] += 1
+            for field in ("title", "scenario", "recipient", "subject", "sample_answer"):
+                self.assertTrue(str(item.get(field, "")).strip(), f"Empty {field} in {expected_id}")
+            self.assertEqual(len(item.get("bullet_points", [])), 3, f"{expected_id} must have 3 bullet_points")
+            wc = len(item["sample_answer"].split())
+            self.assertTrue(80 <= wc <= 155, f"{expected_id} sample_answer word count out of range: {wc}")
+        for dom in expected_email_domains:
+            self.assertEqual(email_domains[dom], 10, f"Email domain {dom} must have 10 items")
+        self.assertGreaterEqual(email_registers["formal"], 25)
+        self.assertGreaterEqual(email_registers["semi-formal"], 15)
+
+        # Academic Discussion: exact 50 prompts across 8 balanced domains
+        discussions = prompts["academic_discussion"]
+        self.assertEqual(len(discussions), 50, "academic_discussion must have exactly 50 prompts")
+        expected_disc_domains = {
+            "tech_ai": 7,
+            "education": 7,
+            "environment_urban": 7,
+            "business_work": 7,
+            "health_psychology": 6,
+            "society_media": 6,
+            "science_ethics": 5,
+            "culture_policy": 5,
+        }
+        disc_domains = Counter()
+        disc_ids = set()
+        for idx, item in enumerate(discussions, 1):
+            expected_id = f"acad_{idx:03d}"
+            self.assertEqual(item.get("id"), expected_id)
+            self.assertNotIn(item["id"], disc_ids)
+            disc_ids.add(item["id"])
+            self.assertIn(item.get("domain"), expected_disc_domains)
+            disc_domains[item["domain"]] += 1
+            for field in ("course", "professor_question", "sample_answer"):
+                self.assertTrue(str(item.get(field, "")).strip(), f"Empty {field} in {expected_id}")
+            sa, sb = item.get("student_a", {}), item.get("student_b", {})
+            self.assertTrue(sa.get("name") and sa.get("stance"), f"Invalid student_a in {expected_id}")
+            self.assertTrue(sb.get("name") and sb.get("stance"), f"Invalid student_b in {expected_id}")
+            self.assertNotEqual(sa["name"].strip().lower(), sb["name"].strip().lower())
+            wc = len(item["sample_answer"].split())
+            min_wc = 95 if idx <= 3 else 105
+            self.assertTrue(min_wc <= wc <= 175, f"{expected_id} sample_answer word count out of range: {wc}")
+            ans_text = item["sample_answer"]
+            self.assertTrue(
+                sa["name"] in ans_text or sb["name"] in ans_text,
+                f"{expected_id} sample_answer must reference a classmate by name",
+            )
+        self.assertEqual(dict(disc_domains), expected_disc_domains)
+
         for interview in prompts["take_an_interview"]:
             self.assertEqual(len(interview["questions"]), 4, "Take an Interview must have 4 sequential questions")
 
