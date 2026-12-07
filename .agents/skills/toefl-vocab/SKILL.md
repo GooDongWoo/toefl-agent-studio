@@ -14,7 +14,7 @@ Administer a structured daily **20 fresh words (+ up to 5 active review words = 
 
 1. **Repo Root Resolution**:
    - Check if `data/vocab_seed.json` and `scripts/drill.py` exist in the current working directory (`./`). If so, run commands from `./` (preserving work-PC `git clone` portability).
-   - Otherwise (when invoked globally from another workspace on the home PC), use `~/toefl-agent-studio` (`C:\Users\dongwoo\toefl-agent-studio`) as the working directory: `cd` into it first or invoke `python C:\Users\dongwoo\toefl-agent-studio\scripts\drill.py ...` so relative `scripts/drill.py` lookups never fail.
+   - Otherwise (when invoked globally from another workspace on the home PC), use `~/vs_proj/toefl-agent-studio` (`C:\Users\dongwoo\vs_proj\toefl-agent-studio`) as the working directory: `cd` into it first or invoke `python C:\Users\dongwoo\vs_proj\toefl-agent-studio\scripts\drill.py ...` so relative `scripts/drill.py` lookups never fail.
 2. **CRITICAL — Never Open `data/vocab_seed.json` Directly**:
    - `data/vocab_seed.json` holds **6,000+ words (300+ days)**. NEVER call `read_file` on it or dump the full JSON file.
    - Always fetch today's slice via CLI:
