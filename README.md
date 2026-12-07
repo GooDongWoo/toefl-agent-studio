@@ -14,7 +14,7 @@
 1. **Zero External Dependencies**: Built 100% on the Python 3.10+ standard library (`json`, `argparse`, `pathlib`, `re`, `datetime`, `random`, `unittest`). No `pip install`, virtual environment, or external wheels required.
 2. **One-Way Deployment**: Clone and pull from GitHub (`https://github.com/GooDongWoo/toefl-agent-studio.git`) on your work PC. Runtime training logs (`sessions/*.md`, `data/my_weakness_log.json`) are strictly `.gitignore`d, ensuring zero personal data leaks.
 3. **Stealth Office Workflows**:
-   - **Writing**: Conducted in clean, standard Markdown worksheets (`sessions/YYYY-MM-DD_session.md`).
+   - **Writing**: Chat-only 2-turn coaching across 100 prompts (50 Email + 50 Academic Discussion) with optional Markdown worksheets (`sessions/YYYY-MM-DD_<type>_<id>.md`).
    - **Speaking (`Take an Interview`)**: Practiced silently via **Speed-Typing** (45–60 seconds per response) to hone English sentence formulation reflexes without speaking aloud.
    - **Vocabulary**: 2026-format `Complete the Words` spelling masks and collocations.
 4. **Agent Constitution & Skills**: Governed by `AGENTS.md` and 3 specialized skills in `.agents/skills/` (`$toefl-vocab`, `$toefl-speaking`, `$toefl-writing`).
@@ -43,7 +43,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 | :--- | :---: | :--- | :--- |
 | **09:00 – 09:10** | 10 min | **Morning Vocab Warmup** | Trigger `$toefl-vocab` (20 fresh + up to 5 review words) or run `python scripts/drill.py today` / `python scripts/drill.py ctest --count 20`. |
 | **12:40 – 12:55** | 15 min | **Silent Speaking Interview** | Trigger `$toefl-speaking` for 4 sequential speed-typing questions (0s prep). |
-| **17:30 – 17:45** | 15 min | **Afternoon Writing Drill** | Run `python scripts/drill.py new-session --type email` (7 min) or `--type discussion` (10 min), draft, check with `scripts/drill.py check`, and request AI feedback via `$toefl-writing`. |
+| **17:30 – 17:45** | 15 min | **Afternoon Writing Drill** | Trigger `$toefl-writing` in chat (`email` 7 min or `discussion` 10 min), paste your raw draft, and receive a conservative 6-part ETS evaluation synced via `writing-next` & `record-writing`. |
 
 ---
 
@@ -72,7 +72,21 @@ python scripts/drill.py ctest --day 1 --section core --count 20
 python scripts/drill.py ctest --review --count 20
 ```
 
-### 3. Create a Timed Writing Worksheet (`new-session`)
+### 3. Writing Prompt Selection & Progress Sync (`writing-next`, `record-writing`)
+Fetches the next unseen Email or Academic Discussion prompt from the 50+50 bank (`sample_answer` omitted by default to prevent spoilers) and records Band scores, word counts, and up to 3 upgrades to `data/my_weakness_log.json`:
+```bash
+# Fetch next unseen prompt (supports --domain, --id, --random, --json)
+python scripts/drill.py writing-next --type email --json
+python scripts/drill.py writing-next --type discussion --domain tech_ai --json
+
+# Reveal sample_answer after drafting
+python scripts/drill.py writing-next --type email --id email_001 --include-sample --json
+
+# Record completed writing session and up to 3 expression upgrades
+python scripts/drill.py record-writing --type email --id email_001 --band 5.0 --words 115 --upgrades-json '[...]'
+```
+
+### 4. Create an Optional Timed Worksheet (`new-session`)
 Generates a timestamped practice file in `sessions/`:
 ```bash
 # Task 1: Write an Email (7 minutes, 80-140 words, 3 bullets)
@@ -85,14 +99,14 @@ python scripts/drill.py new-session --type discussion
 python scripts/drill.py new-session --type interview
 ```
 
-### 4. Verify Word Count and Timing (`check`)
-Inspects your response under `## ✍️ My Response` and records stats to the file metadata:
+### 5. Verify Word Count and Timing (`check`)
+Inspects your response under `## ✍️ My Response` (automatically checking `80–140` words for Email vs `100+` words for Discussion):
 ```bash
-python scripts/drill.py check --file sessions/YYYY-MM-DD_email_email_01.md
+python scripts/drill.py check --file sessions/YYYY-MM-DD_email_email_001.md
 ```
 
-### 5. View Cumulative Weakness Statistics (`stats`)
-Summarizes daily vocab progress (`Day X / 300`, 6,000-word tier breakdown), completed sessions, top 10 missed vocabulary words, and recent native expression upgrades:
+### 6. View Cumulative Weakness Statistics (`stats`)
+Summarizes daily vocab progress (`Day X / 300`, 6,000-word tier breakdown), writing completion & average Band (`[Writing Progress]`), completed sessions, top 10 missed vocabulary words, and recent native expression upgrades:
 ```bash
 python scripts/drill.py stats
 ```
@@ -105,7 +119,7 @@ When interacting with Antigravity / Claude / Gemini inside your IDE:
 
 - **`$toefl-vocab`**: Conducts daily 20+N (`20` fresh across `Core` / `Band 5.0` / `Band 6.0` + up to `5` review) strictly separated 3-phase drills (`Phase 1: Complete the Words` with full per-word meaning & 2 extra examples $\rightarrow$ `Phase 2: 5-word-grouped Synonym Match` $\rightarrow$ `Phase 3: 2–3 Sentence Collocation Production`) via `today --json` and `record-vocab`.
 - **`$toefl-speaking`**: Acts as the dynamic 2026 interviewer, presenting **one question at a time** (Q1 $\rightarrow$ Q2 $\rightarrow$ Q3 $\rightarrow$ Q4), grading on Band 1.0–6.0, generating a side-by-side comparison table, and logging top 3 upgrades.
-- **`$toefl-writing`**: Audits 3 prompt bullet points, calculates word count, provides `diff`-block corrections, crafts a Band 5.5+ model rewrite preserving your ideas, and logs upgrades to `data/my_weakness_log.json`.
+- **`$toefl-writing`**: Chat-only 2-turn coach across **50 `Write an Email` + 50 `Academic Discussion`** prompts. Turn 1 serves an unseen prompt via `writing-next --json` with **2–3 reusable functional frames only** (no spoilers/walkthroughs); Turn 2 delivers a conservative 6-part ETS evaluation with deep sentence-by-sentence grammar/article/word-choice `diff` diagnosis, a Band 5.5+ rewrite + `sample_answer` comparison, and deterministic `record-writing` sync to `data/my_weakness_log.json`.
 
 ---
 
@@ -137,14 +151,14 @@ toefl-agent-studio/
 │       └── toefl-writing/SKILL.md   # Email & Academic Discussion coach
 ├── data/
 │   ├── vocab_seed.json              # 6,000+ tiered academic words across 300 days (Core, Band 5.0, Band 6.0)
-│   ├── prompt_bank.json             # 2026 Revised writing & speaking prompts
+│   ├── prompt_bank.json             # 50 Email + 50 Academic Discussion + Speaking/Sentence prompts
 │   └── my_weakness_log.json         # (Runtime) Auto-accumulated errors & upgrades
 ├── sessions/
 │   └── .gitkeep                     # Local practice worksheets (git-ignored)
 ├── scripts/
 │   └── drill.py                     # Zero-dependency CLI trainer
 └── tests/
-    ├── test_seed_data.py            # Validates 6,000-word / 300-day JSON schema
-    ├── test_drill.py                # Tests daily bundle, ctest, record-vocab & CLI helpers
+    ├── test_seed_data.py            # Validates 6,000-word / 300-day & 50+50 prompt bank schemas
+    ├── test_drill.py                # Tests daily bundle, ctest, writing-next, record-writing & CLI helpers
     └── test_skills_integrity.py     # Verifies skills, docs & path-fallback contracts
 ```

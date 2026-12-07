@@ -16,7 +16,7 @@
      - **Writing**: `Write an Email` (7 minutes, 80–140 words, 3 mandatory bullet conditions), `Academic Discussion` (10 minutes, 100+ words), and `Build a Sentence` (micro-reordering).
      - **Vocabulary**: `Complete the Words` (in-context spelling mask), synonym precision, and academic collocations.
 2. **Stealth Work PC Practice**:
-   - Practice is conducted via Markdown worksheets (`sessions/YYYY-MM-DD_<type>_<id>.md`) and pure Python stdlib CLI commands (`scripts/drill.py`).
+   - Practice is conducted quietly inside the IDE chat (`$toefl-vocab`, `$toefl-writing`, `$toefl-speaking`) or optional Markdown worksheets (`sessions/YYYY-MM-DD_<type>_<id>.md`), backed by pure Python stdlib CLI commands (`scripts/drill.py`).
    - Speaking is practiced silently through timed **Speed-Typing** to train real-time sentence construction reflexes without vocal disruption.
 3. **Bilingual Coaching Architecture**:
    - **Evaluations & Explanations**: Provide clear, concise Korean explanations identifying the root grammatical misconception or Konglish pattern.
@@ -49,7 +49,7 @@ Route each drill session to its dedicated skill workflow located in `.agents/ski
 | :--- | :--- | :--- |
 | `$toefl-vocab` | `.agents/skills/toefl-vocab/SKILL.md` | Daily 20 fresh words (Core / Band 5.0 / Band 6.0) + up to 5 active reviews across 3 strict sequential phases (`Phase 1: Complete the Words` with full per-word meaning + 2 extra examples $\rightarrow$ `Phase 2: 5-word-grouped Synonym Match` $\rightarrow$ `Phase 3: 2–3 Sentence Collocation Production`), synced via `today --json` + `record-vocab` into `data/my_weakness_log.json`. |
 | `$toefl-speaking` | `.agents/skills/toefl-speaking/SKILL.md` | Silent office `Take an Interview` drill: sequential 4-question speed-typing (0 prep, 60s limit per question), rubric grading, side-by-side comparison table, and logging top 3 upgrades to `data/my_weakness_log.json`. |
-| `$toefl-writing` | `.agents/skills/toefl-writing/SKILL.md` | `Write an Email` (7 min, 80–140 words), `Academic Discussion` (10 min, 100+ words), and `Build a Sentence`: worksheet management via `scripts/drill.py`, word count validation, diff-based grammar corrections, Band 5.5+ rewrites, and weakness logging. |
+| `$toefl-writing` | `.agents/skills/toefl-writing/SKILL.md` | Chat-only 2-turn coaching across 50 `Write an Email` (7 min, 80–140 words) + 50 `Academic Discussion` (10 min, 100+ words) prompts: anti-spoiler `writing-next --json` (2–3 reusable functional frames only), conservative ETS Band 1.0–6.0 calibration, 6-part report with deep sentence-by-sentence grammar/article/word-choice `diff` diagnosis, Band 5.5+ rewrite + `sample_answer` comparison, and `record-writing` sync to `data/my_weakness_log.json`. |
 
 ---
 
@@ -90,7 +90,17 @@ Always confirm synchronization with `data/my_weakness_log.json`:
 
 The repository includes a zero-dependency CLI tool built with the Python standard library. Utilize its commands whenever appropriate:
 
-- **Generate new writing session**:
+- **Fetch next unseen writing prompt (anti-spoiler by default; add `--include-sample` only after draft submission)**:
+  ```bash
+  python scripts/drill.py writing-next --type email --json
+  python scripts/drill.py writing-next --type discussion --json
+  python scripts/drill.py writing-next --type email --id email_001 --include-sample --json
+  ```
+- **Record writing result, Band score, word count & top 3 upgrades**:
+  ```bash
+  python scripts/drill.py record-writing --type email --id email_001 --band 5.0 --words 115 --upgrades-json '[...]'
+  ```
+- **Generate optional writing/speaking worksheet (`sessions/*.md`)**:
   ```bash
   python scripts/drill.py new-session --type email
   python scripts/drill.py new-session --type discussion
