@@ -16,6 +16,9 @@ from scripts.drill import (
     record_correct_vocab,
     mark_day_completed,
     select_daily_vocab,
+    evaluate_word_count,
+    select_next_writing_prompt,
+    record_writing_result,
 )
 
 
@@ -301,6 +304,269 @@ class TestDrillCLI(unittest.TestCase):
                 self.assertEqual(payload_rev["mode"], "Active Review Only")
                 self.assertEqual(len(payload_rev["items"]), 1)
                 self.assertTrue(payload_rev["items"][0]["is_review"])
+
+    def _sample_prompt_bank(self):
+        return {
+            "write_an_email": [
+                {
+                    "id": "email_001",
+                    "domain": "academic",
+                    "register": "formal",
+                    "title": "Extension Request",
+                    "scenario": "Lab failed.",
+                    "recipient": "Prof. A",
+                    "subject": "Extension",
+                    "bullet_points": ["B1", "B2", "B3"],
+                    "sample_answer": "Dear Prof. A, sample email answer one.",
+                },
+                {
+                    "id": "email_002",
+                    "domain": "workplace_internship",
+                    "register": "semi-formal",
+                    "title": "Sprint Demo",
+                    "scenario": "Move demo.",
+                    "recipient": "Alex",
+                    "subject": "Demo Time",
+                    "bullet_points": ["B1", "B2", "B3"],
+                    "sample_answer": "Hi Alex, sample email answer two.",
+                },
+            ],
+            "academic_discussion": [
+                {
+                    "id": "acad_001",
+                    "domain": "tech_ai",
+                    "course": "CS Ethics",
+                    "professor_question": "Should AI be regulated?",
+                    "student_a": {"name": "Mia", "stance": "Yes."},
+                    "student_b": {"name": "Liam", "stance": "No."},
+                    "sample_answer": "While Mia raises valid points, sample discussion answer.",
+                },
+                {
+                    "id": "acad_002",
+                    "domain": "education",
+                    "course": "Education Policy",
+                    "professor_question": "Should exams be open-book?",
+                    "student_a": {"name": "Noah", "stance": "Yes."},
+                    "student_b": {"name": "Eva", "stance": "No."},
+                    "sample_answer": "I agree with Noah because sample discussion two.",
+                },
+            ],
+            "build_a_sentence": [
+                {
+                    "id": "sentence_001",
+                    "context_sentence": "Urban green spaces reduce heat.",
+                    "scrambled_chunks": ["reduce heat.", "Urban green spaces"],
+                    "answer": "Urban green spaces reduce heat.",
+                }
+            ],
+        }
+
+    def test_load_weakness_log_includes_writing_progress_defaults(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            log_path = Path(tmpdir) / "my_weakness_log.json"
+            log_path.write_text(json.dumps({"missed_vocab": [], "expression_upgrades": []}), encoding="utf-8")
+            loaded = load_weakness_log(log_path)
+            wp = loaded["writing_progress"]
+            self.assertEqual(wp["completed_ids"]["write_an_email"], [])
+            self.assertEqual(wp["completed_ids"]["academic_discussion"], [])
+            self.assertEqual(wp["history"], [])
+            self.assertIsNone(wp["last_practiced"])
+
+    def test_select_next_writing_prompt_anti_spoiler_progression_and_domain(self):
+        bank = self._sample_prompt_bank()
+        log_data = load_weakness_log(Path(tempfile.gettempdir()) / "nonexistent_writing_log.json")
+
+        # 1. Default omits sample_answer and returns first unseen
+        res1 = select_next_writing_prompt(bank, log_data, "email")
+        self.assertEqual(res1["prompt"]["id"], "email_001")
+        self.assertNotIn("sample_answer", res1["prompt"])
+        self.assertEqual(res1["progress"]["completed_count"], 0)
+        self.assertEqual(res1["progress"]["total_count"], 2)
+        self.assertEqual(res1["progress"]["prompt_number"], 1)
+        self.assertFalse(res1["progress"]["all_completed"])
+
+        # 2. Marking email_001 completed advances to email_002
+        log_data["writing_progress"]["completed_ids"]["write_an_email"] = ["email_001"]
+        res2 = select_next_writing_prompt(bank, log_data, "email")
+        self.assertEqual(res2["prompt"]["id"], "email_002")
+        self.assertEqual(res2["progress"]["prompt_number"], 2)
+
+        # 3. Domain filter selects matching prompt
+        res_dom = select_next_writing_prompt(bank, log_data, "discussion", domain="education")
+        self.assertEqual(res_dom["prompt"]["id"], "acad_002")
+
+        # 4. include_sample=True returns sample_answer for Turn 2 grading
+        res_sample = select_next_writing_prompt(
+            bank, log_data, "email", prompt_id="email_001", include_sample=True
+        )
+        self.assertIn("sample_answer", res_sample["prompt"])
+
+        # 5. Wrap-around when all prompts completed
+        log_data["writing_progress"]["completed_ids"]["write_an_email"] = ["email_001", "email_002"]
+        res_wrap = select_next_writing_prompt(bank, log_data, "email")
+        self.assertTrue(res_wrap["progress"]["all_completed"])
+        self.assertEqual(res_wrap["prompt"]["id"], "email_001")
+
+    def test_record_writing_result_and_cli_commands_and_stats(self):
+        bank = self._sample_prompt_bank()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            prompt_path = tmp / "prompt_bank.json"
+            log_path = tmp / "my_weakness_log.json"
+            sessions_dir = tmp / "sessions"
+            sessions_dir.mkdir()
+            prompt_path.write_text(json.dumps(bank), encoding="utf-8")
+
+            with (
+                mock.patch.object(drill_mod, "PROMPT_BANK_PATH", prompt_path),
+                mock.patch.object(drill_mod, "WEAKNESS_LOG_PATH", log_path),
+                mock.patch.object(drill_mod, "SESSIONS_DIR", sessions_dir),
+            ):
+                parser = drill_mod.build_parser()
+
+                # writing-next --type email --json
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    drill_mod.cmd_writing_next(parser.parse_args(["writing-next", "--type", "email", "--json"]))
+                payload = json.loads(buf.getvalue())
+                self.assertEqual(payload["prompt"]["id"], "email_001")
+                self.assertNotIn("sample_answer", payload["prompt"])
+
+                # record-writing with upgrades
+                upgrades = [
+                    {
+                        "my_draft": "I want to ask makeup quiz.",
+                        "native_upgrade": "I would like to respectfully request a makeup quiz.",
+                        "key_takeaway": "단수 가산명사 앞 관사 a 필수 + 격식 동사 request 사용",
+                    }
+                ]
+                with redirect_stdout(io.StringIO()):
+                    drill_mod.cmd_record_writing(
+                        parser.parse_args(
+                            [
+                                "record-writing",
+                                "--type",
+                                "email",
+                                "--id",
+                                "email_001",
+                                "--band",
+                                "5.0",
+                                "--words",
+                                "115",
+                                "--upgrades-json",
+                                json.dumps(upgrades, ensure_ascii=False),
+                            ]
+                        )
+                    )
+
+                saved = load_weakness_log(log_path)
+                self.assertEqual(saved["writing_progress"]["completed_ids"]["write_an_email"], ["email_001"])
+                self.assertEqual(len(saved["writing_progress"]["history"]), 1)
+                self.assertEqual(saved["writing_progress"]["history"][0]["band"], 5.0)
+                self.assertEqual(len(saved["expression_upgrades"]), 1)
+                self.assertEqual(saved["expression_upgrades"][0]["task_type"], "write_an_email")
+
+                # stats includes Writing Progress section
+                stats_buf = io.StringIO()
+                with redirect_stdout(stats_buf):
+                    drill_mod.cmd_stats(parser.parse_args(["stats"]))
+                stats_out = stats_buf.getvalue()
+                self.assertIn("[Writing Progress]", stats_out)
+                self.assertIn("1 / 2", stats_out)
+                self.assertIn("5.00", stats_out)
+
+    def test_evaluate_word_count_and_sentence_no_spoiler(self):
+        self.assertEqual(evaluate_word_count(75, "email")[0], "NEEDS_WORK")
+        self.assertEqual(evaluate_word_count(110, "email")[0], "PASS")
+        self.assertEqual(evaluate_word_count(150, "email")[0], "WARNING")
+        self.assertEqual(evaluate_word_count(95, "discussion")[0], "NEEDS_WORK")
+        self.assertEqual(evaluate_word_count(130, "discussion")[0], "PASS")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank = self._sample_prompt_bank()
+            out_path = create_session_file(
+                Path(tmpdir), "sentence", bank["build_a_sentence"][0], "2026-12-08 09:00:00"
+            )
+            content = out_path.read_text(encoding="utf-8")
+            self.assertNotIn("Urban green spaces reduce heat.", content)
+            self.assertIn("Scrambled Chunks", content)
+
+    def test_cmd_check_distinguishes_email_and_discussion_and_upgrades_file(self):
+        bank = self._sample_prompt_bank()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            email_file = tmp / "2026-12-08_email_email_001.md"
+            email_words = " ".join(["word"] * 85)
+            email_file.write_text(
+                f"# TOEFL Practice Session (email)\n\n## ✍️ My Response\n{email_words}\n",
+                encoding="utf-8",
+            )
+            disc_file = tmp / "2026-12-08_discussion_acad_001.md"
+            disc_words = " ".join(["word"] * 85)
+            disc_file.write_text(
+                f"# TOEFL Practice Session (discussion)\n\n## ✍️ My Response\n{disc_words}\n",
+                encoding="utf-8",
+            )
+            parser = drill_mod.build_parser()
+
+            buf_email = io.StringIO()
+            with redirect_stdout(buf_email):
+                drill_mod.cmd_check(parser.parse_args(["check", "--file", str(email_file)]))
+            self.assertIn("[PASS]", buf_email.getvalue())
+
+            buf_disc = io.StringIO()
+            with redirect_stdout(buf_disc):
+                drill_mod.cmd_check(parser.parse_args(["check", "--file", str(disc_file)]))
+            self.assertIn("[NEEDS_WORK]", buf_disc.getvalue())
+
+            # --upgrades-file and missing prompt_id exit 1
+            prompt_path = tmp / "prompt_bank.json"
+            log_path = tmp / "my_weakness_log.json"
+            upgrades_path = tmp / "upgrades.json"
+            prompt_path.write_text(json.dumps(bank), encoding="utf-8")
+            upgrades_path.write_text(
+                json.dumps(
+                    [
+                        {"my_draft": "a", "native_upgrade": "b", "key_takeaway": "c"},
+                        {"my_draft": "d", "native_upgrade": "e", "key_takeaway": "f"},
+                        {"my_draft": "g", "native_upgrade": "h", "key_takeaway": "i"},
+                        {"my_draft": "j", "native_upgrade": "k", "key_takeaway": "l"},
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.object(drill_mod, "PROMPT_BANK_PATH", prompt_path),
+                mock.patch.object(drill_mod, "WEAKNESS_LOG_PATH", log_path),
+            ):
+                with redirect_stdout(io.StringIO()):
+                    drill_mod.cmd_record_writing(
+                        parser.parse_args(
+                            [
+                                "record-writing",
+                                "--type",
+                                "discussion",
+                                "--id",
+                                "acad_001",
+                                "--band",
+                                "5.5",
+                                "--words",
+                                "135",
+                                "--upgrades-file",
+                                str(upgrades_path),
+                            ]
+                        )
+                    )
+                saved = load_weakness_log(log_path)
+                # Capped at 3 upgrades per call
+                self.assertEqual(len(saved["expression_upgrades"]), 3)
+                self.assertEqual(saved["expression_upgrades"][0]["task_type"], "academic_discussion")
+
+                with self.assertRaises(SystemExit) as cm, redirect_stdout(io.StringIO()):
+                    drill_mod.cmd_writing_next(
+                        parser.parse_args(["writing-next", "--type", "email", "--id", "email_999", "--json"])
+                    )
+                self.assertEqual(cm.exception.code, 1)
 
 
 if __name__ == "__main__":

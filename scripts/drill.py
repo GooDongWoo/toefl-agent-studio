@@ -12,11 +12,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
@@ -83,6 +84,33 @@ DEFAULT_VOCAB_PROGRESS: Dict[str, Any] = {
     "last_studied": None,
 }
 
+WRITING_TYPE_ALIASES: Dict[str, str] = {
+    "email": "write_an_email",
+    "write_an_email": "write_an_email",
+    "discussion": "academic_discussion",
+    "academic_discussion": "academic_discussion",
+}
+
+DEFAULT_WRITING_PROGRESS: Dict[str, Any] = {
+    "completed_ids": {
+        "write_an_email": [],
+        "academic_discussion": [],
+    },
+    "history": [],
+    "last_practiced": None,
+}
+
+
+def _default_writing_progress() -> Dict[str, Any]:
+    return {
+        "completed_ids": {
+            "write_an_email": [],
+            "academic_discussion": [],
+        },
+        "history": [],
+        "last_practiced": None,
+    }
+
 
 def load_weakness_log(log_path: Path) -> Dict[str, Any]:
     """Load weakness log JSON safely with backward-compatible defaults."""
@@ -91,6 +119,7 @@ def load_weakness_log(log_path: Path) -> Dict[str, Any]:
         "missed_vocab": [],
         "expression_upgrades": [],
         "vocab_progress": dict(DEFAULT_VOCAB_PROGRESS),
+        "writing_progress": _default_writing_progress(),
     }
     if log_path.exists():
         try:
@@ -132,6 +161,40 @@ def load_weakness_log(log_path: Path) -> Dict[str, Any]:
         "current_day": current_day,
         "completed_days": clean_completed,
         "last_studied": progress.get("last_studied"),
+    }
+
+    wp = data.get("writing_progress")
+    if not isinstance(wp, dict):
+        wp = {}
+    raw_completed_ids = wp.get("completed_ids")
+    if not isinstance(raw_completed_ids, dict):
+        raw_completed_ids = {}
+    clean_completed_ids: Dict[str, List[str]] = {}
+    for key in ("write_an_email", "academic_discussion"):
+        raw_list = raw_completed_ids.get(key)
+        if not isinstance(raw_list, list):
+            raw_list = []
+        seen: List[str] = []
+        for pid in raw_list:
+            if isinstance(pid, str) and pid.strip() and pid.strip() not in seen:
+                seen.append(pid.strip())
+        clean_completed_ids[key] = seen
+
+    raw_history = wp.get("history")
+    clean_history: List[Dict[str, Any]] = []
+    if isinstance(raw_history, list):
+        for entry in raw_history:
+            if isinstance(entry, dict) and entry.get("prompt_id"):
+                clean_history.append(entry)
+
+    last_practiced = wp.get("last_practiced")
+    if last_practiced is not None and not isinstance(last_practiced, str):
+        last_practiced = None
+
+    data["writing_progress"] = {
+        "completed_ids": clean_completed_ids,
+        "history": clean_history,
+        "last_practiced": last_practiced,
     }
     return data
 
@@ -286,8 +349,7 @@ def _format_prompt_details(prompt_type: str, prompt_data: Dict[str, Any]) -> str
                 lines.append(f"- {exp}")
 
     elif ptype in ("sentence", "build_a_sentence"):
-        if "context_sentence" in prompt_data:
-            lines.append(f"**Target Sentence**:\n{prompt_data['context_sentence']}\n")
+        lines.append("**Instruction**: Rearrange the scrambled chunks below into one grammatically correct sentence.\n")
         if "scrambled_chunks" in prompt_data and prompt_data["scrambled_chunks"]:
             lines.append("**Scrambled Chunks**:")
             for chunk in prompt_data["scrambled_chunks"]:
@@ -345,6 +407,164 @@ def create_session_file(
 
     out_path.write_text(content, encoding="utf-8")
     return out_path
+
+
+def evaluate_word_count(words: int, task_type: str) -> Tuple[str, str]:
+    """Evaluate response word count against 2026 TOEFL writing targets."""
+    ptype = (task_type or "").strip().lower()
+    if ptype in ("email", "write_an_email"):
+        if words < 80:
+            return ("NEEDS_WORK", f"Below Email target ({words}/80–140 words)")
+        if words <= 140:
+            return ("PASS", f"Met Email target range ({words} words within 80–140)")
+        return ("WARNING", f"Above Email recommended limit ({words} words > 140)")
+    if ptype in ("discussion", "academic_discussion"):
+        if words < 100:
+            return ("NEEDS_WORK", f"Below Discussion target ({words}/100+ words)")
+        return ("PASS", f"Met Discussion target requirement ({words} words >= 100)")
+    if words < 100:
+        return ("NEEDS_WORK", f"Below target ({words}/100 words)")
+    return ("PASS", f"Met target requirement ({words} words >= 100)")
+
+
+def _resolve_writing_category(task_type: str) -> str:
+    key = WRITING_TYPE_ALIASES.get((task_type or "").strip().lower())
+    if not key:
+        raise ValueError(
+            f"Unknown writing task type '{task_type}'. Choose from: email, discussion."
+        )
+    return key
+
+
+def select_next_writing_prompt(
+    prompt_bank: Dict[str, Any],
+    log_data: Dict[str, Any],
+    task_type: str,
+    domain: Optional[str] = None,
+    prompt_id: Optional[str] = None,
+    pick_random: bool = False,
+    include_sample: bool = False,
+) -> Dict[str, Any]:
+    """Select the next writing prompt with anti-spoiler filtering and progress tracking."""
+    category_key = _resolve_writing_category(task_type)
+    prompts = prompt_bank.get(category_key, [])
+    if not isinstance(prompts, list) or not prompts:
+        raise ValueError(f"No prompts found in category '{category_key}'.")
+
+    completed_list = (
+        log_data.get("writing_progress", {})
+        .get("completed_ids", {})
+        .get(category_key, [])
+    )
+    completed_set = set(completed_list)
+    total_count = len(prompts)
+    completed_count = sum(1 for p in prompts if p.get("id") in completed_set)
+    all_completed = False
+
+    selected: Optional[Dict[str, Any]] = None
+    prompt_number = 1
+
+    if prompt_id:
+        for idx, p in enumerate(prompts, 1):
+            if p.get("id") == prompt_id:
+                selected = p
+                prompt_number = idx
+                break
+        if selected is None:
+            raise ValueError(
+                f"Prompt with id '{prompt_id}' not found in category '{category_key}'."
+            )
+        all_completed = completed_count >= total_count
+    else:
+        pool = (
+            [p for p in prompts if p.get("domain") == domain]
+            if domain
+            else list(prompts)
+        )
+        if not pool:
+            raise ValueError(
+                f"No prompts found for domain '{domain}' in category '{category_key}'."
+            )
+        unseen = [p for p in pool if p.get("id") not in completed_set]
+        if unseen:
+            candidates = unseen
+        else:
+            all_completed = True
+            candidates = pool
+
+        selected = random.choice(candidates) if pick_random else candidates[0]
+        selected_id = selected.get("id")
+        prompt_number = next(
+            (idx for idx, p in enumerate(prompts, 1) if p.get("id") == selected_id),
+            1,
+        )
+
+    prompt_copy = dict(selected)
+    if not include_sample:
+        prompt_copy.pop("sample_answer", None)
+
+    return {
+        "task_type": category_key,
+        "prompt": prompt_copy,
+        "progress": {
+            "completed_count": completed_count,
+            "total_count": total_count,
+            "prompt_number": prompt_number,
+            "all_completed": all_completed,
+        },
+    }
+
+
+def record_writing_result(
+    log_path: Path,
+    task_type: str,
+    prompt_id: str,
+    band: float,
+    words: int,
+    today_iso: str,
+    upgrades: Optional[List[Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """Persist completed writing prompt, score history, and up to 3 upgrades."""
+    category_key = _resolve_writing_category(task_type)
+    data = load_weakness_log(log_path)
+    wp = data["writing_progress"]
+
+    completed = wp["completed_ids"].setdefault(category_key, [])
+    clean_pid = str(prompt_id).strip()
+    if clean_pid and clean_pid not in completed:
+        completed.append(clean_pid)
+
+    wp["history"].append(
+        {
+            "date": today_iso,
+            "task_type": category_key,
+            "prompt_id": clean_pid,
+            "band": round(float(band), 1),
+            "words": int(words),
+        }
+    )
+    wp["last_practiced"] = today_iso
+
+    if upgrades:
+        valid_upgrades = [u for u in upgrades if isinstance(u, dict)]
+        for item in valid_upgrades[:3]:
+            my_draft = str(item.get("my_draft", "")).strip()
+            native_upgrade = str(item.get("native_upgrade", "")).strip()
+            key_takeaway = str(item.get("key_takeaway", "")).strip()
+            if not (my_draft or native_upgrade):
+                continue
+            data["expression_upgrades"].append(
+                {
+                    "date": today_iso,
+                    "task_type": category_key,
+                    "my_draft": my_draft,
+                    "native_upgrade": native_upgrade,
+                    "key_takeaway": key_takeaway,
+                }
+            )
+
+    save_weakness_log(log_path, data)
+    return data
 
 
 # ----------------------------------------------------------------------
@@ -724,6 +944,22 @@ def cmd_new_session(args: argparse.Namespace) -> None:
     print(f"  Prompt ID: {selected_prompt.get('id')}")
 
 
+def _detect_session_task_type(file_path: Path, content: str) -> str:
+    header_match = re.search(
+        r"^#\s+TOEFL Practice Session\s*\(([^)]+)\)", content, flags=re.MULTILINE
+    )
+    if header_match:
+        raw_type = header_match.group(1).strip().lower()
+        if raw_type in ("email", "write_an_email", "discussion", "academic_discussion"):
+            return raw_type
+    name_lower = file_path.name.lower()
+    if "_email_" in name_lower or "_write_an_email_" in name_lower:
+        return "email"
+    if "_discussion_" in name_lower or "_academic_discussion_" in name_lower:
+        return "discussion"
+    return "discussion"
+
+
 def cmd_check(args: argparse.Namespace) -> None:
     """Handle 'check' subcommand: check word count and response section."""
     file_path = Path(args.file)
@@ -733,17 +969,99 @@ def cmd_check(args: argparse.Namespace) -> None:
 
     content = file_path.read_text(encoding="utf-8")
     words = count_response_words(content)
-
-    target = 100
-    if words >= target:
-        status = f"[PASS] Met target requirement ({words} words >= {target} words)"
-    else:
-        status = f"[NEEDS_WORK] Below target ({words}/{target} words)"
+    task_type = _detect_session_task_type(file_path, content)
+    status_code, status_msg = evaluate_word_count(words, task_type)
+    status = f"[{status_code}] {status_msg}"
 
     print(f"Session: {file_path.name}")
     print(f"Path:    {file_path}")
+    print(f"Type:    {task_type}")
     print(f"Words:   {words}")
     print(f"Status:  {status}")
+
+
+def cmd_writing_next(args: argparse.Namespace) -> None:
+    """Handle 'writing-next' subcommand: output next unseen writing prompt."""
+    try:
+        prompt_bank = _load_json_file(PROMPT_BANK_PATH)
+        log_data = load_weakness_log(WEAKNESS_LOG_PATH)
+        result = select_next_writing_prompt(
+            prompt_bank=prompt_bank,
+            log_data=log_data,
+            task_type=args.type,
+            domain=args.domain,
+            prompt_id=args.id,
+            pick_random=args.random,
+            include_sample=args.include_sample,
+        )
+    except (FileNotFoundError, ValueError, KeyError) as exc:
+        print(f"Error: {exc}")
+        sys.exit(1)
+
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+
+    prog = result["progress"]
+    prompt = result["prompt"]
+    print(
+        f"\n=== TOEFL Writing Prompt ({result['task_type']} | "
+        f"#{prog['prompt_number']} of {prog['total_count']} | "
+        f"Completed: {prog['completed_count']}/{prog['total_count']}) ===\n"
+    )
+    print(f"ID: {prompt.get('id')} | Domain: {prompt.get('domain', '-')}")
+    if prompt.get("register"):
+        print(f"Register: {prompt['register']}")
+    print()
+    print(_format_prompt_details(result["task_type"], prompt))
+    if args.include_sample and prompt.get("sample_answer"):
+        print(f"\n--- Sample Answer ---\n{prompt['sample_answer']}")
+    print()
+
+
+def cmd_record_writing(args: argparse.Namespace) -> None:
+    """Handle 'record-writing' subcommand: log completed prompt, score, and upgrades."""
+    upgrades: Optional[List[Dict[str, Any]]] = None
+    try:
+        if args.upgrades_file:
+            raw_text = Path(args.upgrades_file).read_text(encoding="utf-8")
+            parsed = json.loads(raw_text)
+            if not isinstance(parsed, list):
+                raise ValueError("Upgrades file must contain a JSON array.")
+            upgrades = parsed
+        elif args.upgrades_json:
+            parsed = json.loads(args.upgrades_json)
+            if not isinstance(parsed, list):
+                raise ValueError("--upgrades-json must be a JSON array.")
+            upgrades = parsed
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"Error parsing upgrades: {exc}")
+        sys.exit(1)
+
+    today_iso = datetime.now().strftime("%Y-%m-%d")
+    try:
+        updated = record_writing_result(
+            log_path=WEAKNESS_LOG_PATH,
+            task_type=args.type,
+            prompt_id=args.id,
+            band=args.band,
+            words=args.words,
+            today_iso=today_iso,
+            upgrades=upgrades,
+        )
+    except ValueError as exc:
+        print(f"Error: {exc}")
+        sys.exit(1)
+
+    category_key = _resolve_writing_category(args.type)
+    wp = updated["writing_progress"]
+    completed_cnt = len(wp["completed_ids"].get(category_key, []))
+    logged_upgrades = min(3, len(upgrades)) if upgrades else 0
+    print(
+        f"Recorded writing session: type={category_key}, id={args.id}, "
+        f"band={float(args.band):.1f}, words={args.words}, "
+        f"completed={completed_cnt}, upgrades_added={logged_upgrades}"
+    )
 
 
 def cmd_stats(args: argparse.Namespace) -> None:
@@ -802,6 +1120,54 @@ def cmd_stats(args: argparse.Namespace) -> None:
             print(f"\n[Weakness Log]: Error reading log: {e}")
     else:
         print("\n[Weakness Log]: No weakness log found yet (data/my_weakness_log.json).")
+
+    if PROMPT_BANK_PATH.exists() or WEAKNESS_LOG_PATH.exists():
+        email_total = 0
+        disc_total = 0
+        if PROMPT_BANK_PATH.exists():
+            try:
+                pbank = _load_json_file(PROMPT_BANK_PATH)
+                email_total = len(pbank.get("write_an_email", []))
+                disc_total = len(pbank.get("academic_discussion", []))
+            except Exception:
+                pass
+
+        w_log = load_weakness_log(WEAKNESS_LOG_PATH)
+        wp = w_log.get("writing_progress", _default_writing_progress())
+        comp_ids = wp.get("completed_ids", {})
+        email_done = len(comp_ids.get("write_an_email", []))
+        disc_done = len(comp_ids.get("academic_discussion", []))
+        history = wp.get("history", [])
+
+        email_bands = [
+            float(h["band"])
+            for h in history
+            if h.get("task_type") == "write_an_email" and isinstance(h.get("band"), (int, float))
+        ]
+        disc_bands = [
+            float(h["band"])
+            for h in history
+            if h.get("task_type") == "academic_discussion" and isinstance(h.get("band"), (int, float))
+        ]
+        all_bands = email_bands + disc_bands
+
+        email_avg_str = f" (Avg Band: {sum(email_bands) / len(email_bands):.2f})" if email_bands else ""
+        disc_avg_str = f" (Avg Band: {sum(disc_bands) / len(disc_bands):.2f})" if disc_bands else ""
+        overall_avg_str = f"{sum(all_bands) / len(all_bands):.2f}" if all_bands else "N/A"
+
+        print("\n[Writing Progress]")
+        print(f"- Email:          {email_done} / {email_total}{email_avg_str}")
+        print(f"- Discussion:     {disc_done} / {disc_total}{disc_avg_str}")
+        print(f"- Avg Band:       {overall_avg_str}")
+        print(f"- Last Practiced: {wp.get('last_practiced') or 'Never'}")
+        if history:
+            print("\n  Recent Writing History:")
+            for item in reversed(history[-5:]):
+                print(
+                    f"  * {item.get('date', '')} | {item.get('task_type', '')} | "
+                    f"{item.get('prompt_id', '')} | Band {float(item.get('band', 0)):.1f} | "
+                    f"{item.get('words', 0)} words"
+                )
 
     if SESSIONS_DIR.exists():
         session_files = [
@@ -912,6 +1278,42 @@ def build_parser() -> argparse.ArgumentParser:
         help="Path to session markdown file",
     )
 
+    # Subcommand: writing-next
+    parser_wnext = subparsers.add_parser(
+        "writing-next", help="Fetch the next unseen writing prompt (anti-spoiler by default)"
+    )
+    parser_wnext.add_argument(
+        "--type",
+        required=True,
+        choices=["email", "discussion", "write_an_email", "academic_discussion"],
+        help="Writing task type",
+    )
+    parser_wnext.add_argument("--domain", type=str, help="Optional domain filter")
+    parser_wnext.add_argument("--id", type=str, help="Specific prompt ID to fetch")
+    parser_wnext.add_argument("--random", action="store_true", help="Pick randomly among unseen candidates")
+    parser_wnext.add_argument(
+        "--include-sample",
+        action="store_true",
+        help="Include sample_answer (use ONLY after user submits draft)",
+    )
+    parser_wnext.add_argument("--json", action="store_true", help="Output compact JSON")
+
+    # Subcommand: record-writing
+    parser_wrec = subparsers.add_parser(
+        "record-writing", help="Record completed writing prompt, band score, word count, and upgrades"
+    )
+    parser_wrec.add_argument(
+        "--type",
+        required=True,
+        choices=["email", "discussion", "write_an_email", "academic_discussion"],
+        help="Writing task type",
+    )
+    parser_wrec.add_argument("--id", required=True, type=str, help="Prompt ID (e.g., email_001)")
+    parser_wrec.add_argument("--band", required=True, type=float, help="Assessed ETS Band (1.0-6.0)")
+    parser_wrec.add_argument("--words", required=True, type=int, help="User response word count")
+    parser_wrec.add_argument("--upgrades-json", type=str, help="JSON array of up to 3 expression upgrades")
+    parser_wrec.add_argument("--upgrades-file", type=str, help="Path to JSON file containing expression upgrades")
+
     # Subcommand: stats
     subparsers.add_parser(
         "stats", help="Display vocab progress, weakness log, and session statistics"
@@ -935,6 +1337,10 @@ def main() -> None:
         cmd_new_session(args)
     elif args.command == "check":
         cmd_check(args)
+    elif args.command == "writing-next":
+        cmd_writing_next(args)
+    elif args.command == "record-writing":
+        cmd_record_writing(args)
     elif args.command == "stats":
         cmd_stats(args)
 
